@@ -1,0 +1,161 @@
+
+/* ------------------------------
+   GARGI GHOSH — RESEARCH PORTFOLIO
+-------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #f8f7f3;
+    --text: #292b27;
+    --muted: #77796f;
+    --accent: #68745b;
+    --border: #deded5;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+header h2 {
+    font-size: 18px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* HERO SECTION */
+
+#home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 100px 12%;
+}
+
+#home > p:first-child {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+#home h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.2;
+    max-width: 900px;
+    margin-bottom: 30px;
+}
+
+#home > p:nth-of-type(2) {
+    color: var(--muted);
+    max-width: 620px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+#home a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 5px;
+}
+
+/* GENERAL SECTIONS */
+
+section:not(#home) {
+    padding: 90px 12%;
+    border-top: 1px solid var(--border);
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+section p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 12%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #home {
+        padding: 80px 8%;
+        min-height: 75vh;
+    }
+
+    section:not(#home) {
+        padding: 65px 8%;
+    }
+
+    section h2 {
+        font-size: 32px;
+    }
+
+}
