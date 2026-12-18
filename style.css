@@ -262,7 +262,7 @@ footer {
     position: absolute;
     width: 480px;
     height: 380px;
-    right: 2%;
+    right: -70%;
     top: 50%;
     transform: translateY(-50%);
     z-index: -1;
