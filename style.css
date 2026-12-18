@@ -1,7 +1,4 @@
 
-/* ------------------------------
-   GARGI GHOSH — RESEARCH PORTFOLIO
--------------------------------- */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
@@ -11,7 +8,6 @@
     --muted: #77796f;
     --accent: #68745b;
     --border: #deded5;
-    --white: #ffffff;
 }
 
 * {
@@ -28,32 +24,30 @@ body {
     line-height: 1.7;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 8%;
+    padding: 25px 8%;
     border-bottom: 1px solid var(--border);
 }
 
 header h2 {
     font-size: 18px;
     letter-spacing: 2px;
-    font-weight: 700;
 }
 
 nav {
     display: flex;
-    gap: 28px;
+    gap: 25px;
 }
 
 nav a {
     color: var(--muted);
     text-decoration: none;
     font-size: 13px;
-    transition: color 0.3s ease;
 }
 
 nav a:hover {
@@ -63,49 +57,70 @@ nav a:hover {
 /* HERO SECTION */
 
 #home {
-    min-height: 85vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 100px 12%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    min-height: 80vh;
+    padding: 70px 10%;
 }
 
-#home > p:first-child {
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow {
     color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
     margin-bottom: 25px;
 }
 
-#home h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 500;
-    line-height: 1.2;
-    max-width: 900px;
-    margin-bottom: 30px;
-}
-
-#home > p:nth-of-type(2) {
+.hero-description {
     color: var(--muted);
-    max-width: 620px;
-    font-size: 16px;
-    margin-bottom: 30px;
+    max-width: 550px;
+    font-size: 15px;
+    margin-bottom: 28px;
 }
 
-#home a {
+.hero-content a {
     color: var(--accent);
     text-decoration: none;
     border-bottom: 1px solid var(--accent);
     padding-bottom: 5px;
 }
 
+/* PROFILE IMAGE */
+
+.hero-image {
+    flex: 0 0 220px;
+    width: 220px;
+}
+
+.hero-image img {
+    display: block;
+    width: 220px;
+    height: 290px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+
 /* GENERAL SECTIONS */
 
 section:not(#home) {
-    padding: 90px 12%;
+    padding: 85px 12%;
     border-top: 1px solid var(--border);
 }
 
@@ -113,7 +128,7 @@ section h2 {
     font-family: 'Playfair Display', serif;
     font-size: 38px;
     font-weight: 500;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 section p {
@@ -130,7 +145,7 @@ footer {
     font-size: 12px;
 }
 
-/* RESPONSIVE DESIGN */
+/* MOBILE */
 
 @media (max-width: 768px) {
 
@@ -146,74 +161,26 @@ footer {
     }
 
     #home {
-        padding: 80px 8%;
-        min-height: 75vh;
-    }
-
-    section:not(#home) {
-        padding: 65px 8%;
-    }
-
-    section h2 {
-        font-size: 32px;
-    }
-
-}
-
-
-/* HERO LAYOUT WITH PROFILE PHOTO */
-
-
-#home {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    min-height: 75vh;
-    padding: 70px 10%;
-}
-
-.hero-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.hero-content h1 {
-    font-size: clamp(36px, 4vw, 55px);
-}
-
-.hero-image {
-    flex: 0 0 240px;
-    width: 240px;
-}
-
-.hero-image img {
-    display: block;
-    width: 240px;
-    height: 310px;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-@media (max-width: 768px) {
-    #home {
         flex-direction: column-reverse;
         align-items: flex-start;
         padding: 60px 8%;
+        gap: 35px;
     }
 
     .hero-image {
         flex: none;
-        width: 190px;
+        width: 180px;
     }
 
     .hero-image img {
-        width: 190px;
-        height: 245px;
+        width: 180px;
+        height: 235px;
+    }
+
+    section:not(#home) {
+        padding: 60px 8%;
     }
 }
-
 
     .hero-image img {
         height: 320px;
