@@ -403,3 +403,77 @@ footer {
 }
 
 
+/* FIX HERO LAYOUT AND NEURAL NETWORK POSITION */
+
+#home {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 75vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 230px;
+}
+
+.neural-network {
+    position: absolute;
+    width: 390px;
+    height: 320px;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.neural-network svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Restore animation */
+
+.network-lines path {
+    animation: lineFlow 8s linear infinite;
+}
+
+.network-nodes circle {
+    animation: nodePulse 3s ease-in-out infinite;
+}
+
+.signal-one {
+    animation: signalOne 5s linear infinite;
+}
+
+.signal-two {
+    animation: signalTwo 6s linear infinite;
+}
+
+@media (max-width: 768px) {
+    #home {
+        flex-direction: column-reverse;
+    }
+
+    .neural-network {
+        width: 280px;
+        height: 230px;
+        right: -60px;
+        top: 20%;
+    }
+}
+
+
