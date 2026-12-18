@@ -594,3 +594,71 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* FINAL HERO POSITION FIX */
+
+#home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+}
+
+.hero-content {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 650px;
+    z-index: 2;
+}
+
+.hero-image {
+    grid-column: 2;
+    grid-row: 1;
+    width: 230px;
+    z-index: 2;
+    margin-left: auto;
+}
+
+.hero-image img {
+    width: 230px;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Keep neural networks on the portrait side */
+
+.neural-cluster {
+    right: -90px;
+    left: auto;
+    width: 500px;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    #home {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .hero-image {
+        width: 190px;
+    }
+
+    .hero-image img {
+        width: 190px;
+        height: 245px;
+    }
+}
+
