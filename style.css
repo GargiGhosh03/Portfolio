@@ -432,7 +432,7 @@ footer {
     position: absolute;
     width: 390px;
     height: 320px;
-    right: -180px;
+    right: -120px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 1;
@@ -624,4 +624,80 @@ footer {
     letter-spacing: 0.5px;
 }
 
+
+/* RESEARCH EXPERIENCE TIMELINE */
+
+.experience-timeline {
+    margin-top: 45px;
+    max-width: 900px;
+    border-left: 1px solid var(--border);
+    padding-left: 35px;
+}
+
+.experience-item {
+    position: relative;
+    padding-bottom: 45px;
+}
+
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: -41px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.experience-date {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.experience-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.experience-details .institution {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.experience-details p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.experience-area {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .experience-timeline {
+        padding-left: 25px;
+    }
+
+    .experience-item::before {
+        left: -31px;
+    }
+
+    .experience-details h3 {
+        font-size: 20px;
+    }
+}
 
