@@ -590,3 +590,43 @@ footer {
     }
 
 }
+
+
+/* =========================================
+   SIDE-BY-SIDE ACADEMIC PROFILE
+========================================= */
+
+#academic-profile {
+    max-width: 1200px;
+    padding: 75px 55px;
+}
+
+.academic-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.academic-column {
+    min-width: 0;
+}
+
+.academic-column h2 {
+    margin-bottom: 30px;
+}
+
+#academic-profile .education-timeline,
+#academic-profile .experience-timeline {
+    margin-top: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 750px) {
+    .academic-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+}
+
