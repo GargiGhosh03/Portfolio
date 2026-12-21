@@ -5,8 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academic and research portfolio of Gargi Ghosh, exploring artificial and biological intelligence.">
 
-    <title>Gargi Ghosh | Academic Profile</title>
+    <title>Gargi Ghosh | Research Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,216 +20,377 @@
 <body>
 
     <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#home" class="logo">GG.</a>
 
-    <header>
-        <div class="logo">
-            GARGI GHOSH
-        </div>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#experience">Experience</a>
-            <a href="#research">Research</a>
-            <a href="#publications">Publications</a>
-            <a href="#contact">Contact</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#publications">Publications</a>
+                <a href="#honors">Honors & Awards</a>
+                <a href="#contact">Contact</a>
+            </div>
         </nav>
     </header>
 
 
     <main>
 
-        <!-- HOME -->
-
-        <section id="home">
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
 
             <div class="hero-content">
 
-                <p class="section-label">
-                    ACADEMIC PROFILE
+                <p class="hero-label">
+                    ACADEMIC & RESEARCH PORTFOLIO
                 </p>
 
                 <h1>
                     Gargi Ghosh
                 </h1>
 
-                <h3>
-                    Artificial Intelligence and Machine Learning Researcher
-                </h3>
+                <h2>
+                    Exploring Intelligence.<br>
+                    Through Artificial and Biological Systems.
+                </h2>
 
                 <p class="hero-description">
-                    Exploring intelligence through artificial and biological systems, 
-                    with interests in visual AI, biomedical imaging,
-                    computational neuroscience and representation learning.
+                    AI/ML graduate with international research experience
+                    across South Korea and Taiwan, interested in machine
+                    learning, computer vision, biomedical imaging, and
+                    computational approaches to understanding biological
+                    intelligence.
                 </p>
 
                 <div class="hero-links">
-                    <a href="#research">Research Interests</a>
-                    <a href="#publications">Selected Publications</a>
+                    <a href="#publications" class="text-link">
+                        Explore my research →
+                    </a>
+
+                    <a href="#contact" class="text-link">
+                        Get in touch →
+                    </a>
                 </div>
 
             </div>
 
-            <!-- SINGLE NEURAL NETWORK ANIMATION -->
 
-            <div class="neural-cluster" aria-hidden="true">
+            <!-- SUBTLE NEURAL NETWORK VISUAL -->
+            <div class="neural-animation" aria-hidden="true">
 
-                <div class="neural-network network-main">
+                <svg viewBox="0 0 500 400" class="neural-svg">
 
-                    <svg viewBox="0 0 500 400"
-                         xmlns="http://www.w3.org/2000/svg">
+                    <g class="neural-lines">
+                        <line x1="80" y1="90" x2="210" y2="55"/>
+                        <line x1="80" y1="90" x2="210" y2="180"/>
+                        <line x1="80" y1="90" x2="210" y2="305"/>
 
-                        <g class="network-lines">
-                            <path d="M70 80 L180 140 L300 70 L420 150"/>
-                            <path d="M70 80 L130 260 L180 140"/>
-                            <path d="M180 140 L260 300 L420 150"/>
-                            <path d="M300 70 L260 300"/>
-                            <path d="M130 260 L260 300 L400 330"/>
-                            <path d="M420 150 L400 330"/>
-                            <path d="M70 80 L300 70"/>
-                        </g>
+                        <line x1="80" y1="200" x2="210" y2="55"/>
+                        <line x1="80" y1="200" x2="210" y2="180"/>
+                        <line x1="80" y1="200" x2="210" y2="305"/>
 
-                        <g class="network-nodes">
-                            <circle cx="70" cy="80" r="7"/>
-                            <circle cx="180" cy="140" r="8"/>
-                            <circle cx="300" cy="70" r="6"/>
-                            <circle cx="420" cy="150" r="8"/>
-                            <circle cx="130" cy="260" r="6"/>
-                            <circle cx="260" cy="300" r="8"/>
-                            <circle cx="400" cy="330" r="6"/>
-                        </g>
+                        <line x1="80" y1="310" x2="210" y2="55"/>
+                        <line x1="80" y1="310" x2="210" y2="180"/>
+                        <line x1="80" y1="310" x2="210" y2="305"/>
 
-                        <circle class="signal signal-one"
-                                r="4" cx="70" cy="80"/>
+                        <line x1="210" y1="55" x2="360" y2="110"/>
+                        <line x1="210" y1="55" x2="360" y2="260"/>
 
-                        <circle class="signal signal-two"
-                                r="4" cx="180" cy="140"/>
+                        <line x1="210" y1="180" x2="360" y2="110"/>
+                        <line x1="210" y1="180" x2="360" y2="260"/>
 
-                    </svg>
+                        <line x1="210" y1="305" x2="360" y2="110"/>
+                        <line x1="210" y1="305" x2="360" y2="260"/>
+                    </g>
 
-                </div>
+                    <g class="neural-nodes">
+                        <circle cx="80" cy="90" r="8"/>
+                        <circle cx="80" cy="200" r="8"/>
+                        <circle cx="80" cy="310" r="8"/>
+
+                        <circle cx="210" cy="55" r="9"/>
+                        <circle cx="210" cy="180" r="9"/>
+                        <circle cx="210" cy="305" r="9"/>
+
+                        <circle cx="360" cy="110" r="9"/>
+                        <circle cx="360" cy="260" r="9"/>
+                    </g>
+
+                </svg>
 
             </div>
 
         </section>
 
 
-        <!-- ABOUT -->
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section about-section">
 
-        <section id="about">
+            <div class="section-heading">
+                <p class="section-label">ABOUT</p>
+                <h2>Research Perspective</h2>
+            </div>
 
-            <p class="section-label">PROFILE</p>
+            <div class="about-content">
 
-            <h2>About</h2>
+                <p>
+                    I am an Artificial Intelligence and Machine Learning
+                    graduate with international research experience at
+                    the Korea Advanced Institute of Science and Technology
+                    (KAIST), National Ilan University, and National Chung
+                    Cheng University.
+                </p>
 
-            <p>
-                I am Computer Science graduate specializing in
-                Artificial Intelligence and Machine Learning.
-                My academic interests lie at the intersection of
-                machine learning, visual computing and biological intelligence.
-            </p>
+                <p>
+                    My research experience spans machine learning,
+                    deep learning, computer vision, biomedical imaging,
+                    and neural data analysis. Through interdisciplinary
+                    research projects, I have explored how computational
+                    methods can be applied to complex biological and
+                    real-world problems.
+                </p>
+
+                <p>
+                    I am particularly interested in understanding how
+                    intelligent systems learn and represent information,
+                    why models succeed or fail, and how computational
+                    approaches can contribute to scientific discovery
+                    and biomedical research.
+                </p>
+
+            </div>
 
         </section>
 
 
-<section id="academic-profile">
+        <!-- EDUCATION AND EXPERIENCE -->
+        <section id="academic-profile" class="section academic-section">
 
-    <div class="academic-grid">
-
-        <div class="academic-column" id="education">
-
-            <p class="section-label">ACADEMIC BACKGROUND</p>
-            <h2>Education</h2>
-
-            <div class="education-timeline">
-
-                <div class="education-item">
-
-                    <div class="education-year">2022 — 2026</div>
-
-                    <div class="education-details">
-                        <h3>Bachelor of Engineering in Computer Science</h3>
-                        <p class="institution">Chandigarh University, India</p>
-                        <p>Specialization in Artificial Intelligence and Machine Learning.</p>
-                        <p>First Division with Distinction</p>
-                    </div>
-
-                </div>
-
+            <div class="section-heading">
+                <p class="section-label">ACADEMIC BACKGROUND</p>
+                <h2>Education & Research Journey</h2>
             </div>
 
-        </div>
 
+            <div class="academic-grid">
 
-        <div class="academic-column" id="experience">
+                <!-- EDUCATION COLUMN -->
+                <div class="academic-column" id="education">
 
-            <p class="section-label">RESEARCH JOURNEY</p>
-            <h2>Professional Experience</h2>
+                    <h3 class="column-heading">Education</h3>
 
-            <div class="experience-timeline">
+                    <div class="timeline">
 
-                <div class="experience-item">
-                    <div class="experience-header">
-                        <div class="experience-details">
-                            <h3>Visiting Student Researcher</h3>
-                            <p class="institution">Behavioral Genetics Laboratory · KAIST, South Korea</p>
-                        </div>
-                        <span class="experience-date">2026</span>
+                        <article class="timeline-item">
+
+                            <div class="timeline-content">
+
+                                <h4>
+                                    Bachelor of Engineering
+                                </h4>
+
+                                <p class="institution">
+                                    Chandigarh University, India
+                                </p>
+
+                                <p class="experience-area">
+                                    Artificial Intelligence & Machine Learning
+                                    · In association with IBM
+                                </p>
+
+                                <p class="timeline-description">
+                                    Completed a four-year undergraduate
+                                    degree focused on Artificial Intelligence
+                                    and Machine Learning.
+                                </p>
+
+                                <p class="academic-result">
+                                    CGPA: 8.15/10
+                                </p>
+
+                                <p class="academic-result">
+                                    First Degree Honors with Distinction
+                                </p>
+
+                            </div>
+
+                            <span class="timeline-date">
+                                Aug 2022 – Jun 2026
+                            </span>
+
+                        </article>
+
                     </div>
-                    <span class="experience-area">Computational Neuroscience · Neural Data Analysis</span>
+
                 </div>
 
-                <div class="experience-item">
-                    <div class="experience-header">
-                        <div class="experience-details">
-                            <h3>AI and Big Data Research Intern</h3>
-                            <p class="institution">National Ilan University, Taiwan</p>
-                        </div>
-                        <span class="experience-date">2025 — 2026</span>
+
+                <!-- PROFESSIONAL EXPERIENCE COLUMN -->
+                <div class="academic-column" id="experience">
+
+                    <h3 class="column-heading">
+                        Professional Experience
+                    </h3>
+
+                    <div class="timeline">
+
+                        <!-- KAIST -->
+                        <article class="timeline-item">
+
+                            <div class="timeline-content">
+
+                                <h4>
+                                    Visiting Student Researcher
+                                </h4>
+
+                                <p class="institution">
+                                    Behavioral Genetics Laboratory · KAIST,
+                                    South Korea
+                                </p>
+
+                                <p class="experience-area">
+                                    Computational Neuroscience · Neural Data Analysis
+                                </p>
+
+                                <p class="timeline-description">
+                                    Worked with macaque neural recordings,
+                                    applying deep learning, dimensionality
+                                    reduction, and neural population analysis
+                                    to investigate temporal dynamics and
+                                    behavioral representations.
+                                </p>
+
+                                <p class="supervisor">
+                                    Supervisor: Prof. Daesoo Kim
+                                </p>
+
+                            </div>
+
+                            <span class="timeline-date">
+                                Apr 2026 – Jun 2026
+                            </span>
+
+                        </article>
+
+
+                        <!-- NIU -->
+                        <article class="timeline-item">
+
+                            <div class="timeline-content">
+
+                                <h4>
+                                    Big Data and AI Research Intern
+                                </h4>
+
+                                <p class="institution">
+                                    AI and Big Data Laboratory · National Ilan
+                                    University, Taiwan
+                                </p>
+
+                                <p class="experience-area">
+                                    Computer Vision · Deep Learning
+                                </p>
+
+                                <p class="timeline-description">
+                                    Developed hybrid computer vision pipelines
+                                    for real-time planogram compliance,
+                                    integrating object detection, segmentation,
+                                    OCR, and graph matching.
+                                </p>
+
+                                <p class="supervisor">
+                                    Supervisor: Prof. Han-Chou Lin
+                                </p>
+
+                                <p class="academic-result">
+                                    Research accepted for presentation at ISASD 2026, Japan.
+                                </p>
+
+                            </div>
+
+                            <span class="timeline-date">
+                                Sep 2025 – Mar 2026
+                            </span>
+
+                        </article>
+
+
+                        <!-- NCCU -->
+                        <article class="timeline-item">
+
+                            <div class="timeline-content">
+
+                                <h4>
+                                    Machine Learning Research Intern
+                                </h4>
+
+                                <p class="institution">
+                                    National Chung Cheng University, Taiwan
+                                </p>
+
+                                <p class="experience-area">
+                                    Biomedical Imaging · Deep Learning
+                                </p>
+
+                                <p class="timeline-description">
+                                    Developed and evaluated a spectrum-aided
+                                    vision enhancement approach for capsule
+                                    endoscopy, demonstrating improved
+                                    classification performance compared
+                                    with standard white-light images.
+                                </p>
+
+                                <p class="academic-result">
+                                    Selected among the top 5% of applicants worldwide
+                                    through the TEEP program.
+                                </p>
+
+                            </div>
+
+                            <span class="timeline-date">
+                                Dec 2024 – Mar 2025
+                            </span>
+
+                        </article>
+
+
+                        <!-- CHANDIGARH UNIVERSITY -->
+                        <article class="timeline-item">
+
+                            <div class="timeline-content">
+
+                                <h4>
+                                    Research Assistant
+                                </h4>
+
+                                <p class="institution">
+                                    Chandigarh University, India
+                                </p>
+
+                                <p class="experience-area">
+                                    Explainable Artificial Intelligence
+                                </p>
+
+                                <p class="timeline-description">
+                                    Assisted in developing explainable AI
+                                    frameworks integrating fuzzy logic
+                                    and self-pruning neural networks.
+                                </p>
+
+                            </div>
+
+                            <span class="timeline-date">
+                                Apr 2025 – Dec 2025
+                            </span>
+
+                        </article>
+
                     </div>
-                    <span class="experience-area">Deep Learning · Computer Vision</span>
+
                 </div>
-
-                <div class="experience-item">
-                    <div class="experience-header">
-                        <div class="experience-details">
-                            <h3>AI and Machine Learning Research Intern</h3>
-                            <p class="institution">National Chung Cheng University, Taiwan</p>
-                        </div>
-                        <span class="experience-date">2024 — 2025</span>
-                    </div>
-                    <span class="experience-area">Biomedical Imaging · Visual AI</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-        <!-- RESEARCH INTERESTS -->
-
-        <section id="research">
-
-            <p class="section-label">RESEARCH DIRECTIONS</p>
-
-            <h2>Research Interests</h2>
-
-            <div class="research-list">
-
-                <p>Visual Artificial Intelligence</p>
-
-                <p>Biomedical and Medical Imaging</p>
-
-                <p>Computational Neuroscience</p>
-
-                <p>Deep Learning and Representation Learning</p>
-
-                <p>Biological Intelligence and Neural Data Analysis</p>
 
             </div>
 
@@ -231,54 +398,208 @@
 
 
         <!-- PUBLICATIONS -->
+        <section id="publications" class="section publications-section">
 
-        <section id="publications">
+            <div class="section-heading">
+                <p class="section-label">RESEARCH OUTPUT</p>
+                <h2>Publications</h2>
+            </div>
 
-            <p class="section-label">RESEARCH OUTPUT</p>
 
-            <h2>Selected Publications</h2>
+            <div class="publication-list">
 
-            <p>
-                Peer-reviewed research publications in artificial
-                intelligence, computer vision and biomedical applications.
-            </p>
+                <article class="publication-item">
 
-            <!-- We will add the complete publication list later. -->
+                    <span class="publication-number">01</span>
+
+                    <div class="publication-content">
+
+                        <h3>
+                            Enhancing Early GI Disease Detection with
+                            Spectral Visualization and Deep Learning
+                        </h3>
+
+                        <p class="publication-venue">
+                            Bioengineering (MDPI) · Journal Article
+                        </p>
+
+                        <p class="publication-date">
+                            July 2025
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="publication-item">
+
+                    <span class="publication-number">02</span>
+
+                    <div class="publication-content">
+
+                        <h3>
+                            IoT-Based Smart Control System for Monitoring Agriculture
+                        </h3>
+
+                        <p class="publication-venue">
+                            2023 International Conference on Advanced
+                            Computing & Communication Technologies
+                            (ICACCTech) · IEEE Conference Proceedings
+                        </p>
+
+                        <p class="publication-date">
+                            February 2024
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="publication-item">
+
+                    <span class="publication-number">03</span>
+
+                    <div class="publication-content">
+
+                        <h3>
+                            AR App for Visualizing Interior Design Changes
+                            in Real-World Environment
+                        </h3>
+
+                        <p class="publication-venue">
+                            International Conference on Innovative
+                            Computing & Communication (ICICC) 2024
+                        </p>
+
+                        <p class="publication-date">
+                            November 2024
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
 
         </section>
 
 
-        <!-- PROJECTS -->
+        <!-- HONORS AND AWARDS -->
+        <section id="honors" class="section honors-section">
 
-        <section id="projects">
+            <div class="section-heading">
+                <p class="section-label">RECOGNITION</p>
+                <h2>Honors & Awards</h2>
+            </div>
 
-            <p class="section-label">SELECTED WORK</p>
 
-            <h2>Projects</h2>
+            <div class="honors-list">
 
-            <!-- We will add selected projects later. -->
+                <article class="honor-item">
+
+                    <span class="honor-number">01</span>
+
+                    <div class="honor-content">
+
+                        <h3>
+                            Winner – 2025 12th National College and
+                            University Big Data Golden Elephant Cup Competition
+                        </h3>
+
+                        <p>
+                            Taiwan
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="honor-item">
+
+                    <span class="honor-number">02</span>
+
+                    <div class="honor-content">
+
+                        <h3>
+                            National-Level Art Competition Participant
+                        </h3>
+
+                        <p>
+                            Represented university in national, state,
+                            and inter-university competitions.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="honor-item">
+
+                    <span class="honor-number">03</span>
+
+                    <div class="honor-content">
+
+                        <h3>
+                            Winner – State-Level Karate Competition
+                        </h3>
+
+                        <p>
+                            2019
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="honor-item">
+
+                    <span class="honor-number">04</span>
+
+                    <div class="honor-content">
+
+                        <h3>
+                            State-Level Chess Competition Participant
+                        </h3>
+
+                    </div>
+
+                </article>
+
+            </div>
 
         </section>
 
 
         <!-- CONTACT -->
+        <section id="contact" class="section contact-section">
 
-        <section id="contact">
+            <div class="section-heading">
+                <p class="section-label">CONTACT</p>
+                <h2>Let's Connect</h2>
+            </div>
 
-            <p class="section-label">GET IN TOUCH</p>
-
-            <h2>Contact</h2>
-
-            <p>
-                Open to research collaborations and academic opportunities.
+            <p class="contact-description">
+                Interested in research collaborations, academic
+                opportunities, and conversations around artificial
+                intelligence and biological systems.
             </p>
 
-            <p>
-                Email:
-                <a href="mailto:YOUR_EMAIL_ADDRESS">
-                    YOUR_EMAIL_ADDRESS
+            <div class="contact-links">
+
+                <a href="mailto:ghosh.gargi001@gmail.com">
+                    Email
                 </a>
-            </p>
+
+                <a href="https://github.com/GargiGhosh03" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+            </div>
 
         </section>
 
@@ -286,15 +607,16 @@
 
 
     <!-- FOOTER -->
-
-    <footer>
+    <footer class="site-footer">
 
         <p>
-            © 2026 Gargi Ghosh
+            © 2026 Gargi Ghosh. Academic & Research Portfolio.
         </p>
 
     </footer>
 
 </body>
+
 </html>
+
 
