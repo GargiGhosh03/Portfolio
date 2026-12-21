@@ -1,9 +1,15 @@
 
 /* =========================================
    GARGI GHOSH — ACADEMIC PROFILE
+   Academic Minimalism · Research Inspired
 ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   VARIABLES
+========================================= */
 
 :root {
     --background: #ffffff;
@@ -11,9 +17,16 @@
     --text: #252821;
     --muted: #6e726b;
     --accent: #66775b;
+    --accent-light: #e9ede5;
     --border: #e5e7e1;
+
     --max-width: 1120px;
 }
+
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -22,58 +35,82 @@
     scroll-behavior: smooth;
 }
 
+html {
+    scroll-padding-top: 85px;
+}
+
 body {
     background: var(--background);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
 }
+
+a {
+    color: inherit;
+}
+
 
 /* =========================================
    NAVIGATION
 ========================================= */
 
-header {
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     width: 100%;
     min-height: 76px;
-    padding: 18px 8%;
+    padding: 15px max(calc((100% - 1120px) / 2), 6%);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
 }
 
 .logo {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 2px;
+    text-decoration: none;
+    color: var(--text);
     white-space: nowrap;
 }
 
-nav {
+.nav-links {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 25px;
     flex-wrap: wrap;
 }
 
-nav a {
+.nav-links a {
     color: var(--muted);
     font-size: 12px;
     font-weight: 500;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.25s ease;
 }
 
-nav a:hover {
+.nav-links a:hover {
     color: var(--accent);
 }
 
+
 /* =========================================
-   MAIN CONTENT
+   GENERAL SECTION STYLING
 ========================================= */
 
 main {
@@ -81,10 +118,15 @@ main {
 }
 
 section {
+    width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 75px 55px;
+    padding: 85px 55px;
     border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 32px;
 }
 
 .section-label {
@@ -92,34 +134,38 @@ section {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
 }
 
 section h2 {
-    font-size: 25px;
+    font-size: 27px;
     font-weight: 600;
-    margin-bottom: 25px;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.7px;
+    line-height: 1.4;
+}
+
+section h3 {
+    font-weight: 600;
 }
 
 section p {
     color: var(--muted);
-    max-width: 780px;
 }
 
+
 /* =========================================
-   HOME / HERO
+   HERO SECTION
 ========================================= */
 
 #home {
     position: relative;
-    min-height: 510px;
+    min-height: 550px;
     display: flex;
     align-items: center;
     overflow: hidden;
     isolation: isolate;
-    padding-top: 100px;
-    padding-bottom: 100px;
+    padding-top: 105px;
+    padding-bottom: 105px;
 }
 
 .hero-content {
@@ -128,32 +174,43 @@ section p {
     max-width: 720px;
 }
 
+.hero-label {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 22px;
+}
+
 .hero-content h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 5vw, 58px);
+    font-size: clamp(45px, 5vw, 60px);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -1px;
-    margin-bottom: 13px;
+    margin-bottom: 19px;
 }
 
-.hero-content h3 {
-    font-size: 16px;
+.hero-content h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(20px, 2.5vw, 27px);
     font-weight: 500;
-    color: var(--accent);
-    margin-bottom: 22px;
+    line-height: 1.55;
+    letter-spacing: -0.6px;
+    margin-bottom: 23px;
 }
 
 .hero-description {
     max-width: 590px;
     font-size: 14px;
     line-height: 2;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
 .hero-links {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 28px;
     flex-wrap: wrap;
 }
 
@@ -164,93 +221,76 @@ section p {
     text-decoration: none;
     border-bottom: 1px solid var(--accent);
     padding-bottom: 4px;
+    transition: color 0.25s ease;
 }
 
 .hero-links a:hover {
     color: var(--accent);
 }
 
+
 /* =========================================
-   SINGLE NEURAL NETWORK ANIMATION
+   NEURAL NETWORK ANIMATION
 ========================================= */
 
-.neural-cluster {
+.neural-animation {
     position: absolute;
-    width: 400px;
-    height: 330px;
-    right: -5px;
+    width: 390px;
+    height: 320px;
+    right: 5px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 1;
-    opacity: 0.28;
+    opacity: 0.24;
     pointer-events: none;
 }
 
-.neural-network {
-    display: none;
-    position: absolute;
-    inset: 0;
-}
-
-.neural-network.network-main {
-    display: block;
-}
-
-.neural-network svg {
+.neural-svg {
     width: 100%;
     height: 100%;
+    overflow: visible;
 }
 
-.network-lines path {
-    fill: none;
+.neural-lines line {
     stroke: #849477;
-    stroke-width: 1.4;
+    stroke-width: 1.3;
     stroke-dasharray: 5 7;
     animation: lineFlow 9s linear infinite;
 }
 
-.network-nodes circle {
+.neural-nodes circle {
     fill: var(--accent);
     transform-box: fill-box;
     transform-origin: center;
     animation: nodePulse 3s ease-in-out infinite;
 }
 
-.network-nodes circle:nth-child(2) {
+.neural-nodes circle:nth-child(2) {
     animation-delay: 0.4s;
 }
 
-.network-nodes circle:nth-child(3) {
+.neural-nodes circle:nth-child(3) {
     animation-delay: 0.8s;
 }
 
-.network-nodes circle:nth-child(4) {
+.neural-nodes circle:nth-child(4) {
     animation-delay: 1.2s;
 }
 
-.network-nodes circle:nth-child(5) {
+.neural-nodes circle:nth-child(5) {
     animation-delay: 1.6s;
 }
 
-.network-nodes circle:nth-child(6) {
+.neural-nodes circle:nth-child(6) {
     animation-delay: 2s;
 }
 
-.network-nodes circle:nth-child(7) {
+.neural-nodes circle:nth-child(7) {
     animation-delay: 2.4s;
 }
 
-.signal {
-    fill: #849477;
-    filter: drop-shadow(0 0 4px #849477);
-}
-
-.signal-one {
-    animation: signalOne 5s linear infinite;
-}
-
-.signal-two {
-    animation: signalTwo 6s linear infinite;
+.neural-nodes circle:nth-child(8) {
+    animation-delay: 2.8s;
 }
 
 @keyframes nodePulse {
@@ -258,8 +298,9 @@ section p {
         transform: scale(1);
         opacity: 0.55;
     }
+
     50% {
-        transform: scale(1.6);
+        transform: scale(1.5);
         opacity: 1;
     }
 }
@@ -270,310 +311,489 @@ section p {
     }
 }
 
-@keyframes signalOne {
-    0% { transform: translate(0, 0); }
-    50% { transform: translate(110px, 60px); }
-    100% { transform: translate(230px, -10px); }
-}
-
-@keyframes signalTwo {
-    0% { transform: translate(0, 0); }
-    50% { transform: translate(80px, 150px); }
-    100% { transform: translate(220px, 160px); }
-}
 
 /* =========================================
    ABOUT
 ========================================= */
 
-#about p:not(.section-label) {
+.about-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content p {
     font-size: 14px;
     line-height: 2;
+    margin-bottom: 17px;
 }
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
 
 /* =========================================
-   EDUCATION
+   ACADEMIC PROFILE
+   EDUCATION + EXPERIENCE
 ========================================= */
 
-.education-timeline {
-    max-width: 850px;
-    margin-top: 30px;
-    border-left: 1px solid var(--border);
-    padding-left: 30px;
+#academic-profile {
+    max-width: 1200px;
+    padding: 85px 55px;
 }
 
-.education-item {
-    position: relative;
-    padding-bottom: 20px;
+.academic-section > .section-heading {
+    margin-bottom: 38px;
 }
 
-.education-item::before {
-    content: "";
-    position: absolute;
-    left: -36px;
-    top: 9px;
-    width: 10px;
-    height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
+.academic-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: 0;
+    align-items: start;
+    width: 100%;
 }
 
-.education-year {
-    color: var(--accent);
-    font-size: 12px;
+.academic-column {
+    min-width: 0;
+    width: 100%;
+}
+
+.column-heading {
+    font-size: 17px;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 32px;
+    letter-spacing: -0.3px;
 }
 
-.education-details h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 6px;
+#academic-profile #education {
+    padding: 0 38px 0 0;
+    border-right: 1px solid var(--border);
 }
 
-.education-details .institution {
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
+#academic-profile #experience {
+    padding: 0 0 0 42px;
 }
 
-.education-details p {
-    font-size: 13px;
-}
 
 /* =========================================
-   PROFESSIONAL EXPERIENCE
+   TIMELINE
 ========================================= */
 
-.experience-timeline {
-    max-width: 900px;
-    margin-top: 30px;
-    border-left: 1px solid var(--border);
-    padding-left: 30px;
-}
-
-.experience-item {
+.timeline {
     position: relative;
-    padding-bottom: 35px;
+    margin-top: 8px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
 }
 
-.experience-item:last-child {
-    padding-bottom: 5px;
+.timeline-item {
+    position: relative;
+    padding-bottom: 39px;
 }
 
-.experience-item::before {
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
     content: "";
     position: absolute;
-    left: -36px;
-    top: 9px;
-    width: 10px;
-    height: 10px;
-    background: var(--accent);
+    left: -29px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--background);
+    box-shadow: 0 0 0 1px var(--accent);
 }
 
-.experience-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 25px;
-}
-
-.experience-details {
-    flex: 1;
+.timeline-content {
     min-width: 0;
 }
 
-.experience-details h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.experience-details .institution {
+.timeline-content h4 {
     color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 5px;
 }
 
-.experience-date {
-    min-width: 110px;
-    flex-shrink: 0;
-    text-align: right;
-    color: var(--muted);
+.institution {
+    color: var(--text);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 7px;
 }
 
 .experience-area {
     display: inline-block;
-    margin-top: 10px;
     color: var(--accent);
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 5px 0 9px;
 }
+
+.timeline-description {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 5px;
+}
+
+.supervisor {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.academic-result {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.timeline-date {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+    letter-spacing: 0.2px;
+}
+
 
 /* =========================================
-   RESEARCH INTERESTS
+   PUBLICATIONS
 ========================================= */
 
-.research-list {
-    max-width: 850px;
-    margin-top: 20px;
+.publication-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 950px;
 }
 
-.research-list p {
-    padding: 13px 0;
+.publication-item {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+    padding: 25px 0;
     border-bottom: 1px solid var(--border);
-    color: var(--text);
-    font-size: 14px;
 }
 
-.research-list p:last-child {
+.publication-item:first-child {
+    padding-top: 0;
+}
+
+.publication-item:last-child {
     border-bottom: none;
 }
 
+.publication-number {
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.publication-content h3 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 8px;
+}
+
+.publication-venue {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.publication-date {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
 /* =========================================
-   PUBLICATIONS AND PROJECTS
+   HONORS AND AWARDS
 ========================================= */
 
-#publications > p:not(.section-label),
-#projects > p:not(.section-label) {
-    font-size: 13px;
+.honors-list {
+    max-width: 950px;
 }
+
+.honor-item {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.honor-item:first-child {
+    padding-top: 0;
+}
+
+.honor-item:last-child {
+    border-bottom: none;
+}
+
+.honor-number {
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.honor-content h3 {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.honor-content p {
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.8;
+}
+
 
 /* =========================================
    CONTACT
 ========================================= */
 
-#contact a {
+.contact-section {
+    padding-top: 75px;
+    padding-bottom: 85px;
+}
+
+.contact-description {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.contact-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
     color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
     text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 3px;
+    transition: color 0.25s ease;
 }
 
-#contact a:hover {
-    text-decoration: underline;
+.contact-links a:hover {
+    color: var(--text);
 }
 
-#contact p:last-child {
-    margin-top: 15px;
-}
 
 /* =========================================
    FOOTER
 ========================================= */
 
-footer {
+.site-footer {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 25px 55px;
     color: var(--muted);
     font-size: 11px;
+    text-align: center;
 }
 
+
 /* =========================================
-   RESPONSIVE DESIGN
+   TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 900px) {
 
-    header {
-        padding: 18px 5%;
+    .site-header {
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
-    nav {
+    .navbar {
+        gap: 20px;
+    }
+
+    .nav-links {
         gap: 15px;
     }
 
     section {
-        padding: 65px 6%;
+        padding-left: 6%;
+        padding-right: 6%;
     }
 
-    .neural-cluster {
-        right: -100px;
-        opacity: 0.2;
+    #academic-profile {
+        padding-left: 6%;
+        padding-right: 6%;
     }
 
+    .academic-grid {
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+
+    #academic-profile #education {
+        padding-right: 25px;
+    }
+
+    #academic-profile #experience {
+        padding-left: 28px;
+    }
+
+    .neural-animation {
+        right: -80px;
+        opacity: 0.17;
+    }
 }
 
-@media (max-width: 650px) {
 
-    header {
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        position: relative;
+        padding: 16px 6%;
+    }
+
+    .navbar {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
+        gap: 12px;
     }
 
-    nav {
-        gap: 12px 18px;
+    .nav-links {
+        justify-content: flex-start;
+        gap: 10px 17px;
     }
 
-    nav a {
+    .nav-links a {
         font-size: 11px;
     }
 
     #home {
-        min-height: 480px;
+        min-height: 490px;
         padding-top: 75px;
         padding-bottom: 75px;
     }
 
+    .hero-content {
+        max-width: 100%;
+    }
+
     .hero-content h1 {
-        font-size: 42px;
+        font-size: 43px;
     }
 
-    .hero-content h3 {
-        font-size: 14px;
+    .hero-content h2 {
+        font-size: 21px;
     }
 
-    .neural-cluster {
-        width: 270px;
-        height: 230px;
-        right: -130px;
-        top: 18%;
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .neural-animation {
+        width: 250px;
+        height: 210px;
+        right: -95px;
+        top: 15%;
         transform: none;
-        opacity: 0.16;
+        opacity: 0.13;
     }
 
-    section {
-        padding: 55px 7%;
+    section,
+    #academic-profile {
+        padding: 60px 7%;
     }
 
     section h2 {
-        font-size: 23px;
+        font-size: 24px;
     }
 
-    .experience-header {
+    .academic-grid {
+        grid-template-columns: 1fr;
+        row-gap: 45px;
+    }
+
+    #academic-profile #education {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0 0 40px;
+    }
+
+    #academic-profile #experience {
+        padding: 0;
+    }
+
+    .column-heading {
+        margin-bottom: 25px;
+    }
+
+    .timeline-item {
+        padding-bottom: 32px;
+    }
+
+    .publication-item,
+    .honor-item {
+        grid-template-columns: 35px minmax(0, 1fr);
         gap: 10px;
     }
 
-    .experience-date {
-        min-width: auto;
-        font-size: 11px;
-    }
-
-    footer {
+    .site-footer {
         padding: 25px 7%;
     }
-
 }
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 400px) {
 
     .hero-content h1 {
-        font-size: 36px;
+        font-size: 37px;
     }
 
-    .experience-header {
-        flex-direction: column;
-        gap: 3px;
+    .hero-content h2 {
+        font-size: 19px;
     }
 
-    .experience-date {
-        text-align: left;
+    .hero-links {
+        gap: 18px;
     }
 
+    .nav-links {
+        gap: 9px 13px;
+    }
+
+    .publication-content h3,
+    .honor-content h3 {
+        font-size: 13px;
+    }
 }
+
 
 /* =========================================
    ACCESSIBILITY
@@ -592,135 +812,4 @@ footer {
 }
 
 
-
-/* =========================================
-   EDUCATION + EXPERIENCE — TWO COLUMNS
-========================================= */
-
-/* Make the main content a 12-column grid */
-main {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-
-/* Default: all sections occupy the full width */
-main > section {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 1200px;
-    min-width: 0;
-}
-
-/* Education: left column */
-main > #education {
-    grid-column: 1 / 5;
-    width: 100%;
-    margin: 0;
-    padding: 70px 25px 70px 55px;
-    border-right: 1px solid var(--border);
-}
-
-/* Experience: right column */
-main > #experience {
-    grid-column: 5 / -1;
-    width: 100%;
-    margin: 0;
-    padding: 70px 55px 70px 35px;
-}
-
-/* Remove unnecessary timeline width restrictions */
-#education .education-timeline,
-#experience .experience-timeline {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* Mobile layout */
-@media (max-width: 750px) {
-    main {
-        display: block;
-    }
-
-    main > #education,
-    main > #experience {
-        width: 100%;
-        padding: 55px 7%;
-        border-right: none;
-    }
-}
-
-
-/* =========================================
-   ACADEMIC PROFILE — SIDE BY SIDE
-========================================= */
-
-/* The outer section */
-main > #academic-profile {
-    display: block;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 70px 45px;
-}
-
-/* Two-column layout */
-main > #academic-profile > .academic-grid {
-    display: grid;
-    grid-template-columns: 35% 65%;
-    column-gap: 0;
-    align-items: start;
-    width: 100%;
-}
-
-/* Both columns */
-#academic-profile .academic-column {
-    display: block;
-    min-width: 0;
-    width: 100%;
-}
-
-/* Left column */
-#academic-profile #education {
-    padding: 0 35px 0 10px;
-    border-right: 1px solid var(--border);
-}
-
-/* Right column */
-#academic-profile #experience {
-    padding: 0 10px 0 40px;
-}
-
-/* Remove old timeline width limitations */
-#academic-profile .education-timeline,
-#academic-profile .experience-timeline {
-    width: 100%;
-    max-width: none;
-    margin-top: 25px;
-}
-
-/* Keep experience dates aligned right */
-#academic-profile .experience-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-/* Mobile layout */
-@media (max-width: 750px) {
-    main > #academic-profile > .academic-grid {
-        grid-template-columns: 1fr;
-        row-gap: 50px;
-    }
-
-    #academic-profile #education {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 0 0 40px 0;
-    }
-
-    #academic-profile #experience {
-        padding: 0;
-    }
-}
 
