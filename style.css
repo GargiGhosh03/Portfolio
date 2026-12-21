@@ -811,5 +811,40 @@ section p {
 
 }
 
+/* SOCIAL PROFILE ICONS */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+    margin-bottom: 25px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    transition: all 0.25s ease;
+}
+
+.social-links svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.social-links a:hover {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
 
 
