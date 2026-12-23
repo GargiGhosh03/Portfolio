@@ -1238,3 +1238,193 @@ body.surprise-open {
 .neural-animation {
     display: none !important;
 }
+
+
+/* =========================================
+   FLOATING ROBOT ASSISTANT
+========================================= */
+
+.robot-widget {
+    position: fixed;
+    right: 28px;
+    bottom: 24px;
+    z-index: 1000;
+    width: 125px;
+    height: 145px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* Speech bubble */
+.robot-message {
+    position: absolute;
+    right: 75px;
+    bottom: 92px;
+    white-space: nowrap;
+    padding: 13px 19px;
+    border-radius: 30px;
+    background: #fffef9;
+    color: #252821;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    box-shadow: 0 5px 25px rgba(50, 60, 40, 0.12);
+    animation: bubbleFloat 3s ease-in-out infinite;
+}
+
+.robot-message::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: -8px;
+    width: 17px;
+    height: 17px;
+    background: #fffef9;
+    transform: rotate(45deg);
+}
+
+/* Robot glow rings */
+.robot-rings {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    bottom: 5px;
+    left: 6px;
+    border: 1px solid rgba(102, 119, 91, 0.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 9px rgba(102, 119, 91, 0.07),
+        0 0 0 18px rgba(102, 119, 91, 0.04);
+}
+
+/* Robot character */
+.robot-character {
+    position: relative;
+    width: 83px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    animation: robotFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 9px rgba(30, 40, 25, 0.2));
+}
+
+/* Antenna */
+.robot-antenna {
+    position: relative;
+    width: 3px;
+    height: 13px;
+    background: #a6a99b;
+    border-radius: 5px;
+}
+
+.robot-antenna::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: -6px;
+    left: -3px;
+    border-radius: 50%;
+    background: #9ca68d;
+    box-shadow: 0 0 8px rgba(150, 175, 130, 0.7);
+}
+
+/* Head */
+.robot-head {
+    position: relative;
+    width: 75px;
+    height: 59px;
+    border-radius: 27px 27px 24px 24px;
+    background: linear-gradient(145deg, #ffffff, #d9ded3);
+    border: 2px solid #d4d9ce;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 4px 7px rgba(255,255,255,0.95),
+        0 5px 10px rgba(30,40,25,0.12);
+}
+
+/* Dark face */
+.robot-face {
+    width: 52px;
+    height: 36px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #26332d, #101a17);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* Glowing eyes */
+.robot-eye {
+    width: 7px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a5e5ae;
+    box-shadow: 0 0 8px #91d99c;
+}
+
+/* Side details */
+.robot-ear {
+    position: absolute;
+    top: 21px;
+    width: 7px;
+    height: 17px;
+    border-radius: 5px;
+    background: #bfc8b8;
+}
+
+.robot-ear-left {
+    left: -5px;
+}
+
+.robot-ear-right {
+    right: -5px;
+}
+
+/* Body */
+.robot-body {
+    width: 43px;
+    height: 19px;
+    margin-top: -2px;
+    border-radius: 8px 8px 15px 15px;
+    background: linear-gradient(145deg, #ffffff, #cbd2c5);
+    border: 1px solid #d2d9cc;
+}
+
+/* Animations */
+@keyframes robotFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes bubbleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .robot-widget {
+        right: 12px;
+        bottom: 12px;
+        transform: scale(0.85);
+        transform-origin: bottom right;
+    }
+}
+
