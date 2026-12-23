@@ -1178,4 +1178,58 @@ body.surprise-open {
 }
 
 
+/* =====================================
+   INTERACTIVE CONSTELLATION BACKGROUND
+===================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#constellation-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep hero content above the animation */
+
+.hero-content,
+.neural-animation {
+    position: relative;
+    z-index: 1;
+}
+
+/* Smooth hero appearance */
+
+.hero-content {
+    animation: heroFadeIn 1.2s ease both;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content {
+        animation: none;
+    }
+}
+
+
+
 
