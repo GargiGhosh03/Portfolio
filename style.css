@@ -4,28 +4,46 @@
    Academic Minimalism · Research Inspired
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 
 /* =========================================
-   VARIABLES
+   1. THEME VARIABLES
 ========================================= */
 
 :root {
+    color-scheme: light;
+
     --background: #ffffff;
     --surface: #f8f9f7;
+    --surface-secondary: #f1f3ee;
     --text: #252821;
     --muted: #6e726b;
     --accent: #66775b;
     --accent-light: #e9ede5;
     --border: #e5e7e1;
+    --header-bg: rgba(255, 255, 255, 0.94);
 
     --max-width: 1120px;
 }
 
+/* DARK THEME */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #171a17;
+    --surface: #20251f;
+    --surface-secondary: #292f27;
+    --text: #e9ece5;
+    --muted: #a4aa9e;
+    --accent: #a2b48f;
+    --accent-light: #303b2d;
+    --border: #353c32;
+    --header-bg: rgba(23, 26, 23, 0.94);
+}
+
 
 /* =========================================
-   RESET
+   2. RESET AND GENERAL STYLING
 ========================================= */
 
 * {
@@ -46,15 +64,28 @@ body {
     font-size: 14px;
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
+
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease;
 }
 
 a {
     color: inherit;
 }
 
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
 
 /* =========================================
-   NAVIGATION
+   3. NAVIGATION
 ========================================= */
 
 .site-header {
@@ -64,11 +95,17 @@ a {
     width: 100%;
     min-height: 76px;
     padding: 15px max(calc((100% - 1120px) / 2), 6%);
+
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.96);
+
+    background: var(--header-bg);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(12px);
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease;
 }
 
 .navbar {
@@ -76,7 +113,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
+    gap: 25px;
 }
 
 .logo {
@@ -109,8 +146,40 @@ a {
 }
 
 
+/* THEME TOGGLE */
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    transform: rotate(12deg);
+}
+
+.theme-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+
 /* =========================================
-   GENERAL SECTION STYLING
+   4. GENERAL SECTION STYLING
 ========================================= */
 
 main {
@@ -123,6 +192,7 @@ section {
     margin: 0 auto;
     padding: 85px 55px;
     border-bottom: 1px solid var(--border);
+    transition: border-color 0.35s ease;
 }
 
 .section-heading {
@@ -154,16 +224,19 @@ section p {
 
 
 /* =========================================
-   HERO SECTION
+   5. HERO SECTION
 ========================================= */
 
 #home {
     position: relative;
     min-height: 550px;
+
     display: flex;
     align-items: center;
+
     overflow: hidden;
     isolation: isolate;
+
     padding-top: 105px;
     padding-bottom: 105px;
 }
@@ -205,6 +278,7 @@ section p {
     font-size: 14px;
     line-height: 2;
     margin-bottom: 30px;
+    color: var(--muted);
 }
 
 .hero-links {
@@ -230,7 +304,48 @@ section p {
 
 
 /* =========================================
-   NEURAL NETWORK ANIMATION
+   6. SOCIAL PROFILE ICONS
+========================================= */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+    margin-bottom: 25px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition: all 0.25s ease;
+}
+
+.social-links svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.social-links a:hover {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   7. NEURAL NETWORK ANIMATION
 ========================================= */
 
 .neural-animation {
@@ -252,7 +367,7 @@ section p {
 }
 
 .neural-lines line {
-    stroke: #849477;
+    stroke: var(--accent);
     stroke-width: 1.3;
     stroke-dasharray: 5 7;
     animation: lineFlow 9s linear infinite;
@@ -313,7 +428,7 @@ section p {
 
 
 /* =========================================
-   ABOUT
+   8. ABOUT SECTION
 ========================================= */
 
 .about-section {
@@ -337,7 +452,7 @@ section p {
 
 
 /* =========================================
-   ACADEMIC PROFILE
+   9. ACADEMIC PROFILE
    EDUCATION + EXPERIENCE
 ========================================= */
 
@@ -381,7 +496,7 @@ section p {
 
 
 /* =========================================
-   TIMELINE
+   10. TIMELINE
 ========================================= */
 
 .timeline {
@@ -471,7 +586,7 @@ section p {
 
 
 /* =========================================
-   PUBLICATIONS
+   11. PUBLICATIONS
 ========================================= */
 
 .publication-list {
@@ -511,6 +626,21 @@ section p {
     margin-bottom: 8px;
 }
 
+/* Clickable publication titles */
+
+.publication-content h3 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.publication-content h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+
 .publication-venue {
     font-size: 12px;
     line-height: 1.8;
@@ -523,7 +653,7 @@ section p {
 
 
 /* =========================================
-   HONORS AND AWARDS
+   12. HONORS AND AWARDS
 ========================================= */
 
 .honors-list {
@@ -567,7 +697,7 @@ section p {
 
 
 /* =========================================
-   CONTACT
+   13. CONTACT
 ========================================= */
 
 .contact-section {
@@ -604,7 +734,7 @@ section p {
 
 
 /* =========================================
-   FOOTER
+   14. FOOTER
 ========================================= */
 
 .site-footer {
@@ -618,7 +748,205 @@ section p {
 
 
 /* =========================================
-   TABLET RESPONSIVENESS
+   15. FLOATING ROBOT
+========================================= */
+
+.robot-widget {
+    position: fixed;
+    right: 28px;
+    bottom: 25px;
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 13px;
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.robot-widget:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.17);
+}
+
+.robot-message {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.robot-character {
+    font-size: 29px;
+    line-height: 1;
+    display: inline-block;
+    animation: robotWave 2.5s ease-in-out infinite;
+}
+
+@keyframes robotWave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    10%, 30% {
+        transform: rotate(-12deg);
+    }
+
+    20%, 40% {
+        transform: rotate(12deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* =========================================
+   16. ROBOT SURPRISE OVERLAY
+========================================= */
+
+.surprise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: var(--background);
+    color: var(--text);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.surprise-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.surprise-content {
+    max-width: 650px;
+    text-align: center;
+
+    transform: translateY(25px);
+    opacity: 0;
+
+    transition:
+        transform 0.6s ease 0.15s,
+        opacity 0.6s ease 0.15s;
+}
+
+.surprise-overlay.active .surprise-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.surprise-label {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 25px;
+}
+
+.surprise-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.surprise-text {
+    max-width: 520px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.surprise-signature {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 35px;
+}
+
+.surprise-return {
+    padding: 12px 25px;
+
+    background: var(--accent);
+    color: white;
+
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.surprise-return:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.surprise-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+
+    width: 42px;
+    height: 42px;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 27px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.surprise-close:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+body.surprise-open {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   17. TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 900px) {
@@ -629,7 +957,7 @@ section p {
     }
 
     .navbar {
-        gap: 20px;
+        gap: 15px;
     }
 
     .nav-links {
@@ -666,7 +994,7 @@ section p {
 
 
 /* =========================================
-   MOBILE RESPONSIVENESS
+   18. MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 700px) {
@@ -677,12 +1005,24 @@ section p {
     }
 
     .navbar {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
         gap: 12px;
     }
 
+    .logo {
+        grid-column: 1;
+    }
+
+    .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
     .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
         justify-content: flex-start;
         gap: 10px 17px;
     }
@@ -763,11 +1103,28 @@ section p {
     .site-footer {
         padding: 25px 7%;
     }
+
+    .robot-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .robot-message {
+        font-size: 10px;
+    }
+
+    .surprise-content h2 {
+        font-size: 36px;
+    }
+
+    .surprise-text {
+        font-size: 13px;
+    }
 }
 
 
 /* =========================================
-   SMALL MOBILE
+   19. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 400px) {
@@ -792,12 +1149,21 @@ section p {
     .honor-content h3 {
         font-size: 13px;
     }
+
+    .social-links {
+        gap: 13px;
+    }
 }
 
 
 /* =========================================
-   ACCESSIBILITY
+   20. ACCESSIBILITY
 ========================================= */
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -809,41 +1175,6 @@ section p {
         transition: none !important;
     }
 
-}
-
-/* SOCIAL PROFILE ICONS */
-
-.social-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 22px;
-    margin-bottom: 25px;
-}
-
-.social-links a {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    transition: all 0.25s ease;
-}
-
-.social-links svg {
-    width: 17px;
-    height: 17px;
-    fill: currentColor;
-}
-
-.social-links a:hover {
-    color: white;
-    background: var(--accent);
-    border-color: var(--accent);
-    transform: translateY(-3px);
 }
 
 
