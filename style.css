@@ -1233,3 +1233,8 @@ body.surprise-open {
     }
 }
 
+/* Remove the old small neural-network animation */
+
+.neural-animation {
+    display: none !important;
+}
