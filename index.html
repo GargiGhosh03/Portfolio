@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Academic and research portfolio of Gargi Ghosh, exploring artificial and biological intelligence.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffffff" id="theme-color">
 
     <title>Gargi Ghosh | Research Portfolio</title>
 
@@ -39,7 +39,8 @@
 
             <!-- THEME TOGGLE -->
             <button class="theme-toggle" id="theme-toggle"
-                    type="button" aria-label="Switch to dark mode"
+                    type="button"
+                    aria-label="Switch to dark mode"
                     title="Toggle light and dark mode">
                 <span class="theme-icon" id="theme-icon">☾</span>
             </button>
@@ -152,11 +153,9 @@
             </div>
 
             <div class="about-content">
-
                 <p>
                     Still updating the life I am proud off.
                 </p>
-
             </div>
 
         </section>
@@ -527,32 +526,71 @@
     </footer>
 
 
+    <!-- FLOATING ROBOT ASSISTANT -->
+    <button class="robot-widget" id="robot-widget"
+            type="button"
+            aria-label="Click the robot for a surprise">
+
+        <span class="robot-message">
+            Hi! Click me. ✨
+        </span>
+
+        <span class="robot-rings" aria-hidden="true"></span>
+
+        <span class="robot-character" aria-hidden="true">
+
+            <span class="robot-antenna"></span>
+
+            <span class="robot-head">
+
+                <span class="robot-ear robot-ear-left"></span>
+                <span class="robot-ear robot-ear-right"></span>
+
+                <span class="robot-face">
+                    <span class="robot-eye"></span>
+                    <span class="robot-eye"></span>
+                </span>
+
+            </span>
+
+            <span class="robot-body"></span>
+
+        </span>
+
+    </button>
+
+
     <!-- ROBOT SURPRISE OVERLAY -->
     <div class="surprise-overlay" id="surprise-overlay"
          aria-hidden="true">
 
+        <button class="surprise-close" id="surprise-close"
+                type="button"
+                aria-label="Close surprise">
+            ×
+        </button>
 
-<button class="robot-widget" id="robot-widget"
-        type="button" aria-label="Click the robot for a surprise">
+        <div class="surprise-content">
 
-    <span class="robot-message">Hi! Click me. ✨</span>
+            <p class="surprise-label">
+                A LITTLE MESSAGE FROM GARGI'S DIGITAL WORLD
+            </p>
 
-    <span class="robot-rings" aria-hidden="true"></span>
+            <h2>Hey, curious human!</h2>
 
-    <span class="robot-character" aria-hidden="true">
-        <span class="robot-antenna"></span>
-        <span class="robot-head">
-            <span class="robot-ear robot-ear-left"></span>
-            <span class="robot-ear robot-ear-right"></span>
-            <span class="robot-face">
-                <span class="robot-eye"></span>
-                <span class="robot-eye"></span>
-            </span>
-        </span>
-        <span class="robot-body"></span>
-    </span>
-</button>
+            <p class="surprise-text">
+                Every great discovery begins with curiosity.
+                Thanks for exploring my little corner of the internet.
+            </p>
 
+            <p class="surprise-signature">
+                Stay curious. Keep exploring.
+            </p>
+
+            <button class="surprise-return" id="surprise-return"
+                    type="button">
+                Back to exploring
+            </button>
 
         </div>
 
@@ -564,3 +602,5 @@
 
 </body>
 </html>
+
+
