@@ -626,8 +626,6 @@ section p {
     margin-bottom: 8px;
 }
 
-/* Clickable publication titles */
-
 .publication-content h3 a {
     color: var(--text);
     text-decoration: none;
@@ -1174,41 +1172,45 @@ body.surprise-open {
         animation: none !important;
         transition: none !important;
     }
-
 }
 
 
-/* =====================================
-   INTERACTIVE CONSTELLATION BACKGROUND
-===================================== */
+/* =========================================
+   21. INTERACTIVE CONSTELLATION BACKGROUND
+========================================= */
 
-.hero {
+#home.hero {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
+/* Canvas fills the hero without blocking interaction */
+
 #constellation-canvas {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
     z-index: 0;
     pointer-events: none;
 }
 
-/* Keep hero content above the animation */
-
-.hero-content,
-.neural-animation {
-    position: relative;
-    z-index: 1;
-}
-
-/* Smooth hero appearance */
+/* Hero text stays above the constellation */
 
 .hero-content {
+    position: relative;
+    z-index: 2;
     animation: heroFadeIn 1.2s ease both;
+}
+
+/* Existing neural network illustration */
+
+.neural-animation {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
 }
 
 @keyframes heroFadeIn {
@@ -1216,6 +1218,7 @@ body.surprise-open {
         opacity: 0;
         transform: translateY(18px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1229,7 +1232,4 @@ body.surprise-open {
         animation: none;
     }
 }
-
-
-
 
