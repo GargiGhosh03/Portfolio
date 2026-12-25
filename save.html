@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVE | Biomedical Imaging Research — Gargi Ghosh</title>
+
+    <meta name="description" content="Research case study on Spectrum Aided Vision Enhancer (SAVE), combining spectral reconstruction and deep learning for gastrointestinal disease detection.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="save.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">GG.</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research Archive</a>
+                <a href="#overview">Overview</a>
+                <a href="#methodology">Methodology</a>
+                <a href="#findings">Findings</a>
+            </div>
+
+            <a href="research.html" class="back-link">
+                ← All Research
+            </a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="project-hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    RESEARCH CASE STUDY
+                    <span>01 / BIOMEDICAL IMAGING</span>
+                </p>
+
+                <h1>
+                    Enhancing Early GI Disease Detection with
+                    <span>Spectral Visualization and Deep Learning</span>
+                </h1>
+
+                <p class="hero-description">
+                    Exploring how computational spectral reconstruction
+                    and deep learning can enhance conventional endoscopic
+                    imaging to support the detection of gastrointestinal
+                    abnormalities.
+                </p>
+
+                <div class="hero-tags">
+                    <span>Biomedical Imaging</span>
+                    <span>Computer Vision</span>
+                    <span>Deep Learning</span>
+                    <span>Spectral Imaging</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="https://doi.org/10.3390/bioengineering12080828"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="primary-button">
+                        Read Published Paper ↗
+                    </a>
+
+                    <a href="#overview" class="secondary-button">
+                        Explore the Research ↓
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="publication-strip">
+                <div>
+                    <span class="strip-label">JOURNAL</span>
+                    <p>Bioengineering · MDPI</p>
+                </div>
+
+                <div>
+                    <span class="strip-label">PUBLICATION</span>
+                    <p>30 July 2025</p>
+                </div>
+
+                <div>
+                    <span class="strip-label">DATASET</span>
+                    <p>Kvasir v2</p>
+                </div>
+
+                <div>
+                    <span class="strip-label">DOI</span>
+                    <p>10.3390/bioengineering12080828</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+        <section class="content-section" id="overview">
+
+            <div class="section-heading">
+                <p class="section-label">01 / RESEARCH OVERVIEW</p>
+                <h2>The problem behind the research.</h2>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="overview-main">
+                    <p class="lead-text">
+                        Early gastrointestinal disease detection depends
+                        heavily on the visibility of subtle changes in
+                        mucosal structures and vascular patterns.
+                    </p>
+
+                    <p>
+                        Conventional white-light imaging (WLI) is widely
+                        used in endoscopy, but its limited contrast can
+                        make certain early-stage abnormalities difficult
+                        to distinguish.
+                    </p>
+
+                    <p>
+                        Hyperspectral imaging and narrow-band imaging
+                        offer ways to reveal additional tissue information.
+                        However, these technologies can require specialised
+                        imaging equipment, limiting their accessibility.
+                    </p>
+
+                    <p>
+                        This research investigates a software-driven
+                        alternative: reconstructing spectral information
+                        from conventional white-light images and evaluating
+                        whether the enhanced representations can improve
+                        deep-learning-based disease classification.
+                    </p>
+                </div>
+
+                <aside class="research-question">
+                    <span class="question-label">CENTRAL RESEARCH QUESTION</span>
+
+                    <h3>
+                        Can conventional endoscopic images be computationally
+                        enhanced to reveal diagnostically useful information
+                        without specialised imaging hardware?
+                    </h3>
+
+                    <div class="question-line"></div>
+
+                    <p>
+                        The study explores this question through spectral
+                        reconstruction, simulated narrow-band imaging,
+                        and comparative deep learning experiments.
+                    </p>
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVE FRAMEWORK -->
+        <section class="content-section framework-section">
+
+            <div class="section-heading">
+                <p class="section-label">02 / THE PROPOSED FRAMEWORK</p>
+                <h2>Introducing SAVE.</h2>
+            </div>
+
+            <div class="framework-content">
+
+                <div class="framework-text">
+                    <h3>Spectrum Aided Vision Enhancer</h3>
+
+                    <p>
+                        SAVE is a software-based framework designed to
+                        transform standard white-light imaging into
+                        reconstructed hyperspectral representations and
+                        simulated narrow-band imaging.
+                    </p>
+
+                    <p>
+                        Rather than relying on additional specialised
+                        imaging hardware, the framework uses computational
+                        spectral reconstruction and calibration techniques
+                        to enhance the visual representation of endoscopic
+                        images.
+                    </p>
+
+                    <p>
+                        The resulting images are then evaluated using
+                        deep-learning architectures to investigate how
+                        spectral enhancement affects classification
+                        performance.
+                    </p>
+                </div>
+
+                <div class="framework-highlight">
+                    <span class="highlight-number">WLI → HSI / NBI</span>
+                    <p>
+                        From conventional white-light images to
+                        computationally reconstructed spectral
+                        representations.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="concept-flow">
+
+                <div class="flow-item">
+                    <span>01</span>
+                    <h4>White-Light Imaging</h4>
+                    <p>Conventional RGB endoscopic images</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-item">
+                    <span>02</span>
+                    <h4>Spectral Reconstruction</h4>
+                    <p>Calibration, PCA and regression</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-item">
+                    <span>03</span>
+                    <h4>Enhanced Imaging</h4>
+                    <p>HSI reconstruction and simulated NBI</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-item">
+                    <span>04</span>
+                    <h4>Deep Learning</h4>
+                    <p>Comparative disease classification</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- METHODOLOGY -->
+        <section class="content-section" id="methodology">
+
+            <div class="section-heading">
+                <p class="section-label">03 / EXPERIMENTAL METHODOLOGY</p>
+                <h2>From image reconstruction to classification.</h2>
+
+                <p class="section-intro">
+                    The research combines spectral processing,
+                    image enhancement and deep-learning evaluation
+                    within a comparative experimental framework.
+                </p>
+            </div>
+
+
+            <!-- DATASET -->
+            <div class="method-block">
+
+                <div class="method-number">01</div>
+
+                <div class="method-content">
+                    <h3>Dataset and preprocessing</h3>
+
+                    <p>
+                        The experiments used the publicly available
+                        Kvasir v2 dataset, containing 6,490 endoscopic
+                        images distributed across six gastrointestinal
+                        image categories.
+                    </p>
+
+                    <div class="dataset-stats">
+                        <div class="stat-card">
+                            <strong>6,490</strong>
+                            <span>Endoscopic images</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>6</strong>
+                            <span>Image categories</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>70:20:10</strong>
+                            <span>Training / validation / testing</span>
+                        </div>
+                    </div>
+
+                    <p class="small-note">
+                        Images were resized, normalised and augmented.
+                        The reported preprocessing included rotations,
+                        shearing, zooming, horizontal flipping and
+                        small width and height adjustments.
+                    </p>
+
+                    <div class="category-list">
+                        <span>Normal anatomy</span>
+                        <span>Esophagitis</span>
+                        <span>Polyps</span>
+                        <span>Ulcerative colitis</span>
+                        <span>Dyed-lifted polyps</span>
+                        <span>Dyed-resection margins</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SPECTRAL RECONSTRUCTION -->
+            <div class="method-block">
+
+                <div class="method-number">02</div>
+
+                <div class="method-content">
+                    <h3>Spectral reconstruction and calibration</h3>
+
+                    <p>
+                        SAVE uses a Macbeth 24-colour checker and
+                        spectrometer-based measurements to calibrate
+                        colour information and support the reconstruction
+                        process.
+                    </p>
+
+                    <p>
+                        The methodology incorporates CIE XYZ colour-space
+                        transformations, principal component analysis
+                        (PCA), and multivariate polynomial regression
+                        to estimate spectral information.
+                    </p>
+
+                    <div class="technique-grid">
+                        <div class="technique-card">
+                            <h4>Colour calibration</h4>
+                            <p>
+                                Macbeth Color Checker and CIE XYZ
+                                transformations.
+                            </p>
+                        </div>
+
+                        <div class="technique-card">
+                            <h4>Dimensionality reduction</h4>
+                            <p>
+                                PCA to identify principal spectral
+                                components.
+                            </p>
+                        </div>
+
+                        <div class="technique-card">
+                            <h4>Spectral estimation</h4>
+                            <p>
+                                Multivariate polynomial regression
+                                for reconstruction.
+                            </p>
+                        </div>
+
+                        <div class="technique-card">
+                            <h4>Narrow-band simulation</h4>
+                            <p>
+                                Targeted wavelength selection and
+                                Lorentzian filtering.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEEP LEARNING -->
+            <div class="method-block">
+
+                <div class="method-number">03</div>
+
+                <div class="method-content">
+                    <h3>Deep-learning architectures</h3>
+
+                    <p>
+                        The study compared five convolutional neural
+                        network architectures to evaluate classification
+                        performance on conventional WLI images and
+                        SAVE-enhanced images.
+                    </p>
+
+                    <div class="model-list">
+                        <span>ResNet-50</span>
+                        <span>ResNet-101</span>
+                        <span>EfficientNet-B2</span>
+                        <span>EfficientNet-B5</span>
+                        <span>EfficientNetV2-B0</span>
+                    </div>
+
+                    <p>
+                        The comparison considered accuracy, precision,
+                        recall and F1-score to examine how the enhanced
+                        visual representations influenced classification
+                        performance.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISUAL WORKFLOW -->
+        <section class="visual-section">
+
+            <div class="section-heading">
+                <p class="section-label">04 / RESEARCH WORKFLOW</p>
+                <h2>The experimental pipeline.</h2>
+
+                <p class="section-intro">
+                    An overview of the complete SAVE framework,
+                    from image preprocessing to model evaluation.
+                </p>
+            </div>
+
+            <figure class="research-figure">
+                <div class="figure-placeholder">
+                    <span>RESEARCH WORKFLOW DIAGRAM</span>
+                    <p>
+                        Add the workflow diagram from page 5 of
+                        the published paper here.
+                    </p>
+                </div>
+
+                <!-- Replace the placeholder above with:
+                <img src="images/research/save-workflow.png"
+                     alt="Workflow diagram of the SAVE framework">
+                -->
+
+                <figcaption>
+                    Figure 1. Workflow of the SAVE framework for
+                    enhancing gastrointestinal disease detection.
+                    Source: Published research paper, page 5.
+                </figcaption>
+            </figure>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="content-section" id="findings">
+
+            <div class="section-heading">
+                <p class="section-label">05 / RESULTS AND FINDINGS</p>
+                <h2>What did the experiments reveal?</h2>
+
+                <p class="section-intro">
+                    The study compared conventional white-light imaging
+                    with SAVE-enhanced images across five deep-learning
+                    architectures.
+                </p>
+            </div>
+
+            <div class="results-intro">
+                <div>
+                    <strong>Consistent overall improvement</strong>
+                    <p>
+                        The reported classification accuracy increased
+                        with SAVE-enhanced images across all five
+                        evaluated architectures.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Architecture-dependent performance</strong>
+                    <p>
+                        The degree of improvement differed across
+                        models and individual disease categories.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ACCURACY COMPARISON -->
+            <div class="results-table-wrapper">
+
+                <h3>Classification accuracy comparison</h3>
+
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Architecture</th>
+                            <th>WLI</th>
+                            <th>SAVE</th>
+                            <th>Change</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>ResNet-50</td>
+                            <td>83%</td>
+                            <td>85%</td>
+                            <td class="positive">+2 pp</td>
+                        </tr>
+
+                        <tr>
+                            <td>ResNet-101</td>
+                            <td>83%</td>
+                            <td>85%</td>
+                            <td class="positive">+2 pp</td>
+                        </tr>
+
+                        <tr>
+                            <td>EfficientNet-B2</td>
+                            <td>85%</td>
+                            <td>86%</td>
+                            <td class="positive">+1 pp</td>
+                        </tr>
+
+                        <tr>
+                            <td>EfficientNet-B5</td>
+                            <td>81%</td>
+                            <td>83%</td>
+                            <td class="positive">+2 pp</td>
+                        </tr>
+
+                        <tr>
+                            <td>EfficientNetV2-B0</td>
+                            <td>84%</td>
+                            <td>86%</td>
+                            <td class="positive">+2 pp</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="table-note">
+                    Accuracy values are reported in the paper's
+                    model-specific results tables. Changes are
+                    expressed in percentage points (pp).
+                </p>
+
+            </div>
+
+
+            <!-- IMAGE COMPARISON -->
+            <div class="comparison-section">
+
+                <h3>Visual comparison: WLI and SAVE</h3>
+
+                <p>
+                    The paper presents paired examples of conventional
+                    white-light images and their SAVE-enhanced
+                    representations across different gastrointestinal
+                    image categories.
+                </p>
+
+                <figure class="research-figure">
+                    <div class="figure-placeholder">
+                        <span>WLI VS SAVE COMPARISON</span>
+                        <p>
+                            Add selected comparison images from
+                            page 8 of the published paper here.
+                        </p>
+                    </div>
+
+                    <!-- Replace with:
+                    <img src="images/research/save-comparison.png"
+                         alt="Comparison of white-light and SAVE-enhanced endoscopic images">
+                    -->
+
+                    <figcaption>
+                        Figure 2. Examples of gastrointestinal image
+                        categories under WLI and SAVE imaging.
+                        Source: Published research paper, page 8.
+                    </figcaption>
+                </figure>
+
+            </div>
+
+
+            <!-- RECONSTRUCTION METRICS -->
+            <div class="reconstruction-metrics">
+
+                <h3>Image reconstruction quality</h3>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+                        <strong>0.056</strong>
+                        <span>RMSE</span>
+                        <p>
+                            Reported root mean square error
+                            for colour reconstruction.
+                        </p>
+                    </div>
+
+                    <div class="metric-card">
+                        <strong>94.27%</strong>
+                        <span>SSIM</span>
+                        <p>
+                            Reported structural similarity
+                            after calibration.
+                        </p>
+                    </div>
+
+                    <div class="metric-card">
+                        <strong>27.88 dB</strong>
+                        <span>PSNR</span>
+                        <p>
+                            Reported peak signal-to-noise ratio
+                            for Olympus images.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESEARCH REFLECTION -->
+        <section class="content-section reflection-section">
+
+            <div class="section-heading">
+                <p class="section-label">06 / RESEARCH INTERPRETATION</p>
+                <h2>Beyond classification accuracy.</h2>
+            </div>
+
+            <div class="reflection-content">
+
+                <p class="lead-text">
+                    Improving the visual representation of medical
+                    images is only meaningful when the resulting
+                    information remains useful for the task it is
+                    intended to support.
+                </p>
+
+                <p>
+                    The experiments demonstrated that spectral
+                    enhancement can influence how deep-learning
+                    architectures interpret endoscopic images.
+                    However, the results were not uniformly better
+                    across every disease category and evaluation metric.
+                </p>
+
+                <p>
+                    For example, the paper discusses a reduction in
+                    precision for dyed-resection margins with
+                    EfficientNet-B5. This illustrates why improvements
+                    in overall accuracy alone are insufficient to
+                    establish the clinical usefulness of an imaging
+                    approach.
+                </p>
+
+                <p>
+                    The findings highlight the importance of examining
+                    model behaviour at the class level, understanding
+                    false positives and false negatives, and evaluating
+                    how changes in image representation affect
+                    downstream predictions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTRIBUTIONS -->
+        <section class="content-section contributions-section">
+
+            <div class="section-heading">
+                <p class="section-label">07 / RESEARCH CONTRIBUTION</p>
+                <h2>My involvement in the research.</h2>
+            </div>
+
+            <p class="section-intro">
+                The published author-contribution statement lists
+                my involvement in the following research activities.
+            </p>
+
+            <div class="contribution-grid">
+
+                <div class="contribution-card">
+                    <span>01</span>
+                    <h3>Methodology</h3>
+                    <p>
+                        Contributed to the development of the
+                        research methodology.
+                    </p>
+                </div>
+
+                <div class="contribution-card">
+                    <span>02</span>
+                    <h3>Software</h3>
+                    <p>
+                        Contributed to the software component
+                        of the research.
+                    </p>
+                </div>
+
+                <div class="contribution-card">
+                    <span>03</span>
+                    <h3>Formal Analysis</h3>
+                    <p>
+                        Contributed to the formal analysis
+                        of the experimental work.
+                    </p>
+                </div>
+
+                <div class="contribution-card">
+                    <span>04</span>
+                    <h3>Validation</h3>
+                    <p>
+                        Contributed to the validation
+                        activities reported in the study.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="small-note">
+                Contribution categories are reproduced from the
+                published author-contribution statement.
+            </p>
+
+        </section>
+
+
+        <!-- LIMITATIONS -->
+        <section class="content-section limitations-section">
+
+            <div class="section-heading">
+                <p class="section-label">08 / LIMITATIONS AND FUTURE DIRECTIONS</p>
+                <h2>What comes next?</h2>
+            </div>
+
+            <div class="future-grid">
+
+                <div class="future-card">
+                    <h3>External validation</h3>
+                    <p>
+                        Evaluation on larger, more diverse and
+                        multicentre clinical datasets to examine
+                        generalisability.
+                    </p>
+                </div>
+
+                <div class="future-card">
+                    <h3>Real-time deployment</h3>
+                    <p>
+                        Further computational optimisation and
+                        integration into clinical endoscopy workflows.
+                    </p>
+                </div>
+
+                <div class="future-card">
+                    <h3>Class-specific performance</h3>
+                    <p>
+                        Further investigation of performance
+                        variation across disease categories and
+                        imaging representations.
+                    </p>
+                </div>
+
+                <div class="future-card">
+                    <h3>Clinical evaluation</h3>
+                    <p>
+                        Prospective studies to examine diagnostic
+                        value, usability and clinical workflow impact.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PUBLICATION -->
+        <section class="publication-section">
+
+            <p class="section-label">THE PUBLISHED WORK</p>
+
+            <h2>Research made accessible.</h2>
+
+            <p>
+                Enhancing Early GI Disease Detection with Spectral
+                Visualization and Deep Learning.
+            </p>
+
+            <div class="publication-details">
+                <span>Bioengineering</span>
+                <span>2025 · Volume 12 · Article 828</span>
+                <span>DOI: 10.3390/bioengineering12080828</span>
+            </div>
+
+            <a href="https://doi.org/10.3390/bioengineering12080828"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="primary-button">
+                Read the Full Publication ↗
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a href="research.html" class="footer-back">
+            ← Back to Research Archive
+        </a>
+
+        <p>
+            Gargi Ghosh · Research Portfolio
+        </p>
+
+        <a href="index.html">
+            Return to Main Portfolio ↑
+        </a>
+
+    </footer>
+
+
+</body>
+</html>
