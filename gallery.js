@@ -18,11 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
         memoryCards.forEach(card => {
 
             if (card !== exceptCard) {
-
                 card.classList.remove("is-flipped");
-
                 card.setAttribute("aria-expanded", "false");
-
             }
 
         });
@@ -48,13 +45,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (isAlreadyOpen) {
 
                 card.classList.remove("is-flipped");
-
                 card.setAttribute("aria-expanded", "false");
 
             } else {
 
                 card.classList.add("is-flipped");
-
                 card.setAttribute("aria-expanded", "true");
 
             }
@@ -71,9 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (event.key === "Escape") {
 
                 card.classList.remove("is-flipped");
-
                 card.setAttribute("aria-expanded", "false");
-
                 card.blur();
 
             }
@@ -93,9 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
             event.target.closest(".memory-card");
 
         if (!clickedCard) {
-
             closeAllCards();
-
         }
 
     });
@@ -108,9 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", event => {
 
         if (event.key === "Escape") {
-
             closeAllCards();
-
         }
 
     });
@@ -124,80 +113,160 @@ document.addEventListener("DOMContentLoaded", () => {
         window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (prefersReducedMotion.matches) {
-
         document.documentElement.classList.add("reduce-motion");
+    }
+
+
+    /* =====================================
+       7. SORT PHOTOS BY MONTH AND YEAR
+    ===================================== */
+
+    const sortSelect = document.getElementById("sort-photos");
+    const photoGrid = document.querySelector(".photo-grid");
+
+    if (sortSelect && photoGrid) {
+
+        const originalEntries = Array.from(
+            photoGrid.querySelectorAll(".photo-entry")
+        );
+
+        function getPhotoDate(entry) {
+
+            const date = entry.dataset.date;
+
+            // Expected format: YYYY-MM
+            if (!date || !/^\d{4}-(0[1-9]|1[0-2])$/.test(date)) {
+                return null;
+            }
+
+            const [year, month] = date.split("-").map(Number);
+
+            return year * 12 + month;
+
+        }
+
+
+        function sortPhotos(direction) {
+
+            const sortedEntries = [...originalEntries].sort((a, b) => {
+
+                const dateA = getPhotoDate(a);
+                const dateB = getPhotoDate(b);
+
+                // Entries without dates remain at the bottom.
+                if (dateA === null && dateB === null) return 0;
+                if (dateA === null) return 1;
+                if (dateB === null) return -1;
+
+                return direction === "oldest"
+                    ? dateA - dateB
+                    : dateB - dateA;
+
+            });
+
+
+            sortedEntries.forEach(entry => {
+
+                const card = entry.querySelector(".memory-card");
+
+                if (card) {
+                    card.classList.remove("is-flipped");
+                    card.setAttribute("aria-expanded", "false");
+                }
+
+                photoGrid.appendChild(entry);
+
+            });
+
+        }
+
+
+        // Newest first by default.
+        sortSelect.value = "newest";
+        sortPhotos("newest");
+
+
+        // Change sorting when the user selects an option.
+        sortSelect.addEventListener("change", () => {
+
+            sortPhotos(sortSelect.value);
+
+        });
+
+    }
+
+
+    /* =====================================
+       8. DARK AND LIGHT MODE
+    ===================================== */
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeColor = document.getElementById("theme-color");
+
+
+    function setGalleryTheme(theme) {
+
+        document.documentElement.setAttribute("data-theme", theme);
+
+        localStorage.setItem("portfolio-theme", theme);
+
+        if (themeIcon) {
+
+            themeIcon.textContent =
+                theme === "dark" ? "☀" : "☾";
+
+        }
+
+        if (themeToggle) {
+
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+            );
+
+        }
+
+        if (themeColor) {
+
+            themeColor.setAttribute(
+                "content",
+                theme === "dark" ? "#171a17" : "#ffffff"
+            );
+
+        }
+
+    }
+
+
+    /* LOAD SAVED THEME */
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    const initialTheme = savedTheme || "light";
+
+    setGalleryTheme(initialTheme);
+
+
+    /* THEME BUTTON */
+
+    if (themeToggle) {
+
+        themeToggle.addEventListener("click", () => {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            setGalleryTheme(newTheme);
+
+        });
 
     }
 
 });
 
-/* =========================================
-   7. DARK AND LIGHT MODE
-========================================= */
-
-const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-const themeColor = document.getElementById("theme-color");
-
-function setGalleryTheme(theme) {
-
-    document.documentElement.setAttribute("data-theme", theme);
-
-    localStorage.setItem("portfolio-theme", theme);
-
-    if (theme === "dark") {
-
-        themeIcon.textContent = "☀";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-
-        if (themeColor) {
-            themeColor.setAttribute("content", "#171a17");
-        }
-
-    } else {
-
-        themeIcon.textContent = "☾";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
-        if (themeColor) {
-            themeColor.setAttribute("content", "#ffffff");
-        }
-
-    }
-}
-
-
-/* LOAD SAVED THEME */
-
-const savedTheme = localStorage.getItem("portfolio-theme");
-
-const initialTheme = savedTheme || "light";
-
-setGalleryTheme(initialTheme);
-
-
-/* THEME BUTTON */
-
-if (themeToggle) {
-
-    themeToggle.addEventListener("click", () => {
-
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
-
-        const newTheme =
-            currentTheme === "dark" ? "light" : "dark";
-
-        setGalleryTheme(newTheme);
-
-    });
-
-}
