@@ -450,7 +450,7 @@ document.addEventListener("keydown", event => {
             title: "Intelligence",
 
             description:
-                "How do intelligent systems learn, perceive, adapt, and interact with the world around them?",
+                "How do intelligent systems learn, perceive and interact with the world around them?",
 
             connections:
                 "Learning · Perception · Embodiment · Interaction · Biological Systems"
@@ -460,7 +460,7 @@ document.addEventListener("keydown", event => {
             title: "Learning",
 
             description:
-                "How can computational systems acquire knowledge, recognise patterns, and adapt to new information and changing environments?",
+                "How can computational systems recognise patterns, and adapt to new information?",
 
             connections:
                 "Machine Learning · Deep Learning · Adaptive Systems · Representation Learning"
@@ -470,7 +470,7 @@ document.addEventListener("keydown", event => {
             title: "Perception",
 
             description:
-                "How do intelligent systems interpret visual and sensory information to understand their surroundings and make sense of complex data?",
+                "How do intelligent systems interpret visual and sensory information to understand complex data?",
 
             connections:
                 "Computer Vision · Visual Computing · Medical Imaging · Multimodal Perception"
@@ -480,7 +480,7 @@ document.addEventListener("keydown", event => {
             title: "Embodiment",
 
             description:
-                "What happens when intelligence moves beyond computation and interacts with the physical world through movement, sensing, and action?",
+                "What happens when intelligence moves beyond computation and interacts with the physical world through movement and action?",
 
             connections:
                 "Robotics · Robot Perception · Autonomous Systems · Embodied Intelligence"
