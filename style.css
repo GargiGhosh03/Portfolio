@@ -1876,3 +1876,51 @@ body.surprise-open {
     }
 }
 
+
+/* =====================================
+   PUBLICATIONS — RESEARCH ARCHIVE BUTTON
+====================================== */
+
+.publication-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.research-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.research-button:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.research-button span {
+    transition: transform 0.3s ease;
+}
+
+.research-button:hover span {
+    transform: translate(3px, -3px);
+}
+
+@media (max-width: 600px) {
+    .publication-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+
