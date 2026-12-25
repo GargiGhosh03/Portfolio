@@ -348,51 +348,6 @@ button {
 }
 
 
-/* =========================================
-   9. RESEARCH PERSPECTIVE
-========================================= */
-
-.research-perspective {
-    background: var(--surface-secondary);
-
-    padding: 110px 10%;
-
-    text-align: center;
-
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.research-perspective h2 {
-    font-family: "Playfair Display", serif;
-
-    font-size: clamp(35px, 5vw, 55px);
-
-    font-weight: 400;
-
-    line-height: 1.35;
-
-    letter-spacing: -1px;
-
-    margin-bottom: 28px;
-}
-
-.research-perspective h2 br {
-    display: block;
-}
-
-.research-perspective > p:last-child {
-    max-width: 650px;
-
-    margin: auto;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-    line-height: 2;
-}
-
 
 /* =========================================
    10. FOOTER
@@ -533,3 +488,79 @@ button {
     }
 
 }
+
+.project-card {
+    padding: 32px;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #e4e2d9);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent, #68745b);
+}
+
+.project-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.project-category,
+.project-year {
+    color: var(--muted, #77796f);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.project-card h3 {
+    max-width: 700px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.project-card > p {
+    max-width: 700px;
+    margin-top: 15px;
+    color: var(--muted, #77796f);
+    font-size: 13px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.project-tags span {
+    padding: 6px 12px;
+    border: 1px solid var(--border, #e4e2d9);
+    border-radius: 20px;
+    color: var(--muted, #77796f);
+    font-size: 10px;
+}
+
+.project-link {
+    display: inline-flex;
+    gap: 10px;
+    margin-top: 28px;
+    color: var(--accent, #68745b);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-link span {
+    transition: transform 0.3s ease;
+}
+
+.project-link:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+
