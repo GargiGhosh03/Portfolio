@@ -130,3 +130,74 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+/* =========================================
+   7. DARK AND LIGHT MODE
+========================================= */
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const themeColor = document.getElementById("theme-color");
+
+function setGalleryTheme(theme) {
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    localStorage.setItem("portfolio-theme", theme);
+
+    if (theme === "dark") {
+
+        themeIcon.textContent = "☀";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+        if (themeColor) {
+            themeColor.setAttribute("content", "#171a17");
+        }
+
+    } else {
+
+        themeIcon.textContent = "☾";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+        if (themeColor) {
+            themeColor.setAttribute("content", "#ffffff");
+        }
+
+    }
+}
+
+
+/* LOAD SAVED THEME */
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+const initialTheme = savedTheme || "light";
+
+setGalleryTheme(initialTheme);
+
+
+/* THEME BUTTON */
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", () => {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        setGalleryTheme(newTheme);
+
+    });
+
+}
