@@ -1,10 +1,10 @@
 
-/* =========================================
+/* =====================================
    GARGI GHOSH — SAVE RESEARCH CASE STUDY
-   Independent stylesheet
-========================================= */
+   Complete stylesheet with light/dark mode
+===================================== */
 
-/* ---------- ROOT VARIABLES ---------- */
+/* ---------- THEME VARIABLES ---------- */
 
 :root {
     --background: #f8f7f3;
@@ -27,6 +27,23 @@
     --container: 1120px;
 }
 
+/* ---------- DARK THEME ---------- */
+
+html[data-theme="dark"] {
+    --background: #171914;
+    --surface: #20231e;
+    --surface-soft: #252920;
+
+    --text: #e9e9e1;
+    --muted: #a4a69a;
+    --accent: #a6b493;
+    --accent-dark: #899879;
+
+    --border: #383d33;
+    --border-strong: #484e42;
+
+    --positive: #a3c18c;
+}
 
 /* ---------- RESET ---------- */
 
@@ -48,6 +65,7 @@ body {
     font-size: 14px;
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -60,11 +78,9 @@ img {
     display: block;
 }
 
-button,
-a {
+button, a {
     -webkit-tap-highlight-color: transparent;
 }
-
 
 /* ---------- NAVIGATION ---------- */
 
@@ -77,12 +93,15 @@ a {
     border-bottom: 1px solid var(--border);
 }
 
+html[data-theme="dark"] .site-header {
+    background: rgba(23, 25, 20, 0.94);
+}
+
 .navbar {
     max-width: var(--container);
     margin: auto;
     min-height: 76px;
     padding: 0 30px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -118,6 +137,27 @@ a {
     white-space: nowrap;
 }
 
+/* ---------- THEME TOGGLE ---------- */
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
 
 /* ---------- HERO ---------- */
 
@@ -136,7 +176,6 @@ a {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-
     color: var(--accent);
     font-size: 10px;
     font-weight: 700;
@@ -200,11 +239,9 @@ a {
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     padding: 13px 21px;
     font-size: 11px;
     font-weight: 600;
-
     transition: all 0.3s ease;
 }
 
@@ -220,6 +257,14 @@ a {
     transform: translateY(-2px);
 }
 
+html[data-theme="dark"] .primary-button {
+    color: #171914;
+}
+
+html[data-theme="dark"] .primary-button:hover {
+    color: #ffffff;
+}
+
 .secondary-button {
     border: 1px solid var(--border-strong);
     color: var(--text);
@@ -230,17 +275,14 @@ a {
     color: var(--accent);
 }
 
-
 /* ---------- PUBLICATION STRIP ---------- */
 
 .publication-strip {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1.5fr;
     gap: 25px;
-
     margin-top: 90px;
     padding: 28px 0;
-
     border-top: 1px solid var(--border-strong);
     border-bottom: 1px solid var(--border-strong);
 }
@@ -248,7 +290,6 @@ a {
 .strip-label {
     display: block;
     margin-bottom: 7px;
-
     color: var(--muted);
     font-size: 9px;
     font-weight: 700;
@@ -260,7 +301,6 @@ a {
     font-weight: 500;
     overflow-wrap: anywhere;
 }
-
 
 /* ---------- GENERAL SECTIONS ---------- */
 
@@ -300,7 +340,6 @@ a {
     font-size: 13px;
     line-height: 1.9;
 }
-
 
 /* ---------- OVERVIEW ---------- */
 
@@ -358,14 +397,11 @@ a {
     font-size: 12px;
 }
 
-
 /* ---------- SAVE FRAMEWORK ---------- */
 
 .framework-section {
     margin-top: 100px;
-    padding-top: 85px;
-    padding-bottom: 85px;
-
+    padding: 85px 0;
     max-width: none;
     background: var(--surface-soft);
 }
@@ -455,14 +491,12 @@ a {
     font-size: 20px;
 }
 
-
 /* ---------- METHODOLOGY ---------- */
 
 .method-block {
     display: grid;
     grid-template-columns: 65px 1fr;
     gap: 35px;
-
     padding: 45px 0;
     border-top: 1px solid var(--border);
 }
@@ -562,7 +596,6 @@ a {
     line-height: 1.8;
 }
 
-
 /* ---------- VISUAL WORKFLOW ---------- */
 
 .visual-section {
@@ -576,13 +609,11 @@ a {
 .figure-placeholder {
     min-height: 300px;
     padding: 40px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-
     background: var(--surface-soft);
     border: 1px dashed var(--border-strong);
 }
@@ -615,7 +646,6 @@ a {
     font-size: 11px;
     line-height: 1.8;
 }
-
 
 /* ---------- RESULTS ---------- */
 
@@ -709,7 +739,6 @@ a {
     font-size: 12px;
 }
 
-
 /* ---------- RECONSTRUCTION METRICS ---------- */
 
 .reconstruction-metrics {
@@ -750,14 +779,11 @@ a {
     font-size: 11px;
 }
 
-
 /* ---------- RESEARCH REFLECTION ---------- */
 
 .reflection-section {
     margin-top: 100px;
-    padding-top: 85px;
-    padding-bottom: 85px;
-
+    padding: 85px 0;
     max-width: none;
     background: var(--surface-soft);
 }
@@ -781,7 +807,6 @@ a {
 .reflection-content .lead-text {
     color: var(--text);
 }
-
 
 /* ---------- CONTRIBUTIONS ---------- */
 
@@ -821,7 +846,6 @@ a {
     line-height: 1.8;
 }
 
-
 /* ---------- FUTURE DIRECTIONS ---------- */
 
 .future-grid {
@@ -848,14 +872,12 @@ a {
     font-size: 12px;
 }
 
-
 /* ---------- PUBLICATION ---------- */
 
 .publication-section {
     max-width: var(--container);
     margin: 110px auto 0;
     padding: 70px 30px;
-
     text-align: center;
     background: var(--surface-soft);
     border-top: 1px solid var(--border);
@@ -878,7 +900,6 @@ a {
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px 25px;
-
     margin: 25px 0 32px;
 }
 
@@ -887,14 +908,12 @@ a {
     font-size: 10px;
 }
 
-
 /* ---------- FOOTER ---------- */
 
 .site-footer {
     max-width: var(--container);
     margin: auto;
     padding: 35px 30px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -914,7 +933,6 @@ a {
 .site-footer a:hover {
     color: var(--accent);
 }
-
 
 /* ---------- RESPONSIVE DESIGN ---------- */
 
@@ -946,7 +964,6 @@ a {
     .publication-strip {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 650px) {
@@ -1055,7 +1072,6 @@ a {
         flex-direction: column;
         text-align: center;
     }
-
 }
 
 @media (max-width: 380px) {
@@ -1072,9 +1088,7 @@ a {
     .contribution-grid {
         grid-template-columns: 1fr;
     }
-
 }
-
 
 /* ---------- ACCESSIBILITY ---------- */
 
@@ -1092,74 +1106,4 @@ a {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-
 }
-
-/* THEME TOGGLE */
-.theme-toggle {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--text);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.theme-toggle:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-    const themeColor = document.getElementById("theme-color");
-
-    if (!themeToggle || !themeIcon) return;
-
-    function setTheme(theme) {
-
-        document.documentElement.setAttribute("data-theme", theme);
-
-        localStorage.setItem("portfolio-theme", theme);
-
-        themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            theme === "dark"
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-        );
-
-        if (themeColor) {
-            themeColor.setAttribute(
-                "content",
-                theme === "dark" ? "#171914" : "#f8f7f3"
-            );
-        }
-    }
-
-    const savedTheme =
-        localStorage.getItem("portfolio-theme") || "light";
-
-    setTheme(savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
-
-        setTheme(currentTheme === "dark" ? "light" : "dark");
-
-    });
-
-});
