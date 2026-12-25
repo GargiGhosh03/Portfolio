@@ -562,5 +562,57 @@ button {
     transform: translate(3px, -3px);
 }
 
+```css
+/* UPCOMING PUBLICATIONS */
+
+.upcoming-section {
+    margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 14px 0 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.upcoming-card {
+    position: relative;
+}
+
+.upcoming-status {
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 10px;
+}
+
+.review-status {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .upcoming-section {
+        margin-top: 70px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.65rem;
+    }
+}
+```
 
 
