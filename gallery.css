@@ -929,3 +929,55 @@ a:focus-visible {
 
 }
 
+/* =========================================
+   ANIMATED LAB TYPOGRAPHY
+========================================= */
+
+.animated-heading {
+    font-family: "Playfair Display", serif;
+}
+
+.animated-lab {
+    display: inline-block;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    animation: labTypography 5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes labTypography {
+    0%, 100% {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        letter-spacing: 0;
+        transform: scale(1);
+    }
+
+    25% {
+        font-family: "DM Sans", sans-serif;
+        font-style: normal;
+        letter-spacing: -2px;
+        transform: scale(1.04);
+    }
+
+    50% {
+        font-family: "Playfair Display", serif;
+        font-style: normal;
+        letter-spacing: 2px;
+        transform: scale(1);
+    }
+
+    75% {
+        font-family: "DM Sans", sans-serif;
+        font-style: italic;
+        letter-spacing: 1px;
+        transform: scale(1.03);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-lab {
+        animation: none;
+    }
+}
+
