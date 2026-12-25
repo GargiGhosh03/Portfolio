@@ -1,0 +1,825 @@
+
+/* =========================================
+   GARGI GHOSH — BEYOND THE LAB
+   Interactive Research Journey Gallery
+========================================= */
+
+
+/* =========================================
+   1. THEME VARIABLES
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --background: #ffffff;
+    --surface: #f8f9f7;
+    --surface-secondary: #f1f3ee;
+
+    --text: #252821;
+    --muted: #6e726b;
+
+    --accent: #66775b;
+    --accent-light: #e9ede5;
+
+    --border: #e5e7e1;
+
+    --header-bg: rgba(255, 255, 255, 0.94);
+
+    --max-width: 1120px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #171a17;
+    --surface: #20251f;
+    --surface-secondary: #292f27;
+
+    --text: #e9ece5;
+    --muted: #a4aa9e;
+
+    --accent: #a2b48f;
+    --accent-light: #303b2d;
+
+    --border: #353c32;
+
+    --header-bg: rgba(23, 26, 23, 0.94);
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "DM Sans", sans-serif;
+
+    line-height: 1.7;
+
+    overflow-x: hidden;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   3. NAVIGATION
+========================================= */
+
+.gallery-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: var(--header-bg);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.gallery-nav {
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 19px 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gallery-logo {
+    font-family: "Playfair Display", serif;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+}
+
+.gallery-logo span {
+    color: var(--accent);
+}
+
+.gallery-nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+}
+
+.gallery-nav-links a {
+    font-size: 13px;
+
+    color: var(--muted);
+
+    transition: color 0.25s ease;
+}
+
+.gallery-nav-links a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   4. HERO INTRODUCTION
+========================================= */
+
+.gallery-hero {
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 120px 55px 105px;
+
+    text-align: center;
+}
+
+.gallery-eyebrow {
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.gallery-hero h1 {
+    margin-top: 24px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(48px, 7vw, 78px);
+
+    font-weight: 400;
+
+    line-height: 1.12;
+
+    letter-spacing: -2px;
+}
+
+.gallery-hero h1 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.gallery-intro {
+    max-width: 540px;
+
+    margin: 25px auto 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+.gallery-location {
+    margin-top: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.location-divider {
+    color: var(--accent);
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   5. PHOTO JOURNAL SECTION
+========================================= */
+
+.photo-journal {
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 40px 55px 110px;
+}
+
+.journal-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 45px;
+}
+
+.journal-heading h2 {
+    margin-top: 12px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+    font-weight: 400;
+
+    letter-spacing: -0.6px;
+}
+
+.journal-note {
+    max-width: 250px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   6. PHOTO GRID
+========================================= */
+
+.photo-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+.photo-entry {
+    min-width: 0;
+    perspective: 1400px;
+}
+
+.photo-entry:nth-child(odd) {
+    transform: translateY(25px);
+}
+
+
+/* =========================================
+   7. 3D MEMORY CARD
+========================================= */
+
+.memory-card {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    border: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    perspective: 1400px;
+}
+
+.memory-card-inner {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.memory-card:hover .memory-card-inner,
+.memory-card:focus-visible .memory-card-inner,
+.memory-card.is-flipped .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================================
+   8. FRONT SIDE
+========================================= */
+
+.memory-front,
+.memory-back {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 3px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.memory-front {
+    background: var(--surface-secondary);
+}
+
+.memory-front img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.memory-card:hover .memory-front img {
+    transform: scale(1.04);
+}
+
+.memory-front::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 35% 0 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.66)
+    );
+
+    pointer-events: none;
+}
+
+
+/* PHOTO NUMBER */
+
+.photo-number {
+    position: absolute;
+
+    top: 19px;
+    left: 20px;
+
+    z-index: 2;
+
+    color: white;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+
+/* PHOTO CAPTION */
+
+.photo-caption {
+    position: absolute;
+
+    left: 25px;
+    right: 25px;
+    bottom: 23px;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    color: white;
+}
+
+.photo-location {
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+.photo-title {
+    font-family: "Playfair Display", serif;
+
+    font-size: 23px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   9. REVERSE SIDE
+========================================= */
+
+.memory-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 28px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    transform: rotateY(180deg);
+}
+
+.back-number {
+    color: var(--accent);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.back-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.back-label {
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.back-title {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(21px, 2.5vw, 29px);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+.back-description {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+}
+
+.back-date {
+    margin-top: 6px;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+.back-footer {
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   10. CLOSING SECTION
+========================================= */
+
+.gallery-closing {
+    padding: 105px 25px 115px;
+
+    text-align: center;
+
+    background: var(--surface);
+}
+
+.gallery-closing h2 {
+    margin-top: 23px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(36px, 5vw, 52px);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+.gallery-closing h2 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.gallery-closing > p:not(.gallery-eyebrow) {
+    max-width: 440px;
+
+    margin: 22px auto 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+.return-link {
+    display: inline-block;
+
+    margin-top: 35px;
+
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid var(--accent);
+
+    color: var(--accent);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: opacity 0.25s ease;
+}
+
+.return-link:hover {
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.gallery-footer {
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 25px 55px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.gallery-footer a {
+    transition: color 0.25s ease;
+}
+
+.gallery-footer a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   12. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .gallery-hero {
+        padding: 100px 35px 85px;
+    }
+
+    .photo-journal {
+        padding: 35px 35px 90px;
+    }
+
+    .gallery-nav {
+        padding: 18px 35px;
+    }
+
+    .photo-grid {
+        gap: 20px;
+    }
+
+    .memory-back {
+        padding: 21px;
+    }
+
+    .back-description {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   13. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .gallery-nav {
+        padding: 16px 22px;
+    }
+
+    .gallery-nav-links {
+        gap: 20px;
+    }
+
+    .gallery-nav-links a {
+        font-size: 11px;
+    }
+
+    .gallery-hero {
+        padding: 85px 25px 70px;
+    }
+
+    .gallery-hero h1 {
+        font-size: 52px;
+    }
+
+    .gallery-intro {
+        font-size: 13px;
+    }
+
+    .gallery-location {
+        flex-wrap: wrap;
+
+        gap: 9px;
+
+        font-size: 9px;
+    }
+
+    .photo-journal {
+        padding: 30px 22px 75px;
+    }
+
+    .journal-heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .journal-heading h2 {
+        font-size: 26px;
+    }
+
+    .journal-note {
+        max-width: 100%;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .photo-entry:nth-child(odd) {
+        transform: none;
+    }
+
+    .memory-card {
+        aspect-ratio: 4 / 3;
+    }
+
+    .memory-back {
+        padding: 25px;
+    }
+
+    .back-title {
+        font-size: 27px;
+    }
+
+    .back-description {
+        font-size: 12px;
+    }
+
+    .gallery-closing {
+        padding: 80px 25px;
+    }
+
+    .gallery-footer {
+        padding: 22px;
+
+        flex-direction: column;
+        align-items: center;
+
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   14. SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .gallery-hero h1 {
+        font-size: 43px;
+    }
+
+    .gallery-nav-links {
+        gap: 14px;
+    }
+
+    .photo-title {
+        font-size: 20px;
+    }
+
+    .memory-back {
+        padding: 19px;
+    }
+
+    .back-content {
+        gap: 8px;
+    }
+
+    .back-title {
+        font-size: 23px;
+    }
+
+    .back-description {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
