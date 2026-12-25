@@ -1,32 +1,49 @@
-// ======================================
-// LIGHT AND DARK MODE
-// ======================================
 
-const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-const themeColor = document.querySelector('meta[name="theme-color"]');
+document.addEventListener("DOMContentLoaded", () => {
 
-function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeColor = document.getElementById("theme-color");
 
-    if (theme === "dark") {
-        themeIcon.textContent = "☀";
-        themeToggle.setAttribute("aria-label", "Switch to light mode");
-        themeColor.setAttribute("content", "#171914");
-    } else {
-        themeIcon.textContent = "☾";
-        themeToggle.setAttribute("aria-label", "Switch to dark mode");
-        themeColor.setAttribute("content", "#f8f7f3");
+    if (!themeToggle || !themeIcon) return;
+
+    function setTheme(theme) {
+
+        document.documentElement.setAttribute("data-theme", theme);
+
+        localStorage.setItem("portfolio-theme", theme);
+
+        themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark"
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+        );
+
+        if (themeColor) {
+            themeColor.setAttribute(
+                "content",
+                theme === "dark" ? "#171914" : "#f8f7f3"
+            );
+        }
     }
-}
 
-const savedTheme = localStorage.getItem("portfolio-theme") || "light";
-setTheme(savedTheme);
+    // Load the previously selected theme
+    const savedTheme =
+        localStorage.getItem("portfolio-theme") || "light";
 
-themeToggle.addEventListener("click", () => {
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
+    setTheme(savedTheme);
 
-    setTheme(currentTheme === "dark" ? "light" : "dark");
+    // Toggle between light and dark
+    themeToggle.addEventListener("click", () => {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+
+    });
+
 });
