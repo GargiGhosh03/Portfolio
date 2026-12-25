@@ -376,7 +376,7 @@ section p {
 
 
 /* =========================================
-   7. INTERACTIVE CONSTELLATION
+   7. HERO CONSTELLATION
 ========================================= */
 
 #home.hero {
@@ -428,7 +428,334 @@ section p {
 
 
 /* =========================================
-   9. ACADEMIC PROFILE
+   9. BEYOND DISCIPLINES
+   INTERACTIVE RESEARCH CONSTELLATION
+========================================= */
+
+.constellation-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.constellation-intro {
+    max-width: 680px;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: -12px;
+    margin-bottom: 35px;
+}
+
+
+/* CONSTELLATION CONTAINER */
+
+.constellation-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 460px;
+    margin: 0 auto 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            var(--accent-light) 0%,
+            transparent 67%
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+
+/* SEPARATE CANVAS — DOES NOT AFFECT HERO */
+
+#research-network-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* NETWORK LAYOUT */
+
+.research-network {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 760px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+
+/* INDIVIDUAL NODES */
+
+.research-node {
+    position: absolute;
+    z-index: 2;
+
+    min-width: 112px;
+    min-height: 112px;
+    padding: 13px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 22px rgba(30, 40, 25, 0.055);
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.research-node:hover {
+    transform: scale(1.07);
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(30, 40, 25, 0.12);
+}
+
+.research-node:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+
+/* NODE CORE */
+
+.node-core {
+    position: relative;
+
+    width: 12px;
+    height: 12px;
+
+    display: block;
+    flex-shrink: 0;
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 5px var(--accent-light);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* NODE LABEL */
+
+.node-name {
+    display: block;
+
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+
+/* ACTIVE NODE */
+
+.research-node.active {
+    background: var(--accent);
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 7px var(--accent-light),
+        0 8px 25px rgba(30, 40, 25, 0.12);
+
+    transform: scale(1.06);
+}
+
+.research-node.active .node-core {
+    background: white;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.research-node.active .node-name {
+    color: white;
+}
+
+
+/* CENTRAL NODE */
+
+.central-node {
+    width: 132px;
+    height: 132px;
+    min-width: 132px;
+    min-height: 132px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.central-node:hover {
+    transform: translate(-50%, -50%) scale(1.07);
+}
+
+.central-node.active {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+
+/* NODE POSITIONS */
+
+.node-learning {
+    top: 9%;
+    left: 24%;
+    transform: translate(-50%, -50%);
+}
+
+.node-learning:hover,
+.node-learning.active {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.node-perception {
+    top: 29%;
+    right: 9%;
+    transform: translate(0, -50%);
+}
+
+.node-perception:hover,
+.node-perception.active {
+    transform: translate(0, -50%) scale(1.06);
+}
+
+.node-embodiment {
+    right: 16%;
+    bottom: 7%;
+    transform: translate(0, 0);
+}
+
+.node-embodiment:hover,
+.node-embodiment.active {
+    transform: scale(1.06);
+}
+
+.node-interaction {
+    left: 17%;
+    bottom: 7%;
+}
+
+.node-biology {
+    top: 30%;
+    left: 7%;
+    transform: translate(0, -50%);
+}
+
+.node-biology:hover,
+.node-biology.active {
+    transform: translate(0, -50%) scale(1.06);
+}
+
+
+/* DETAIL PANEL */
+
+.constellation-detail {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 27px 30px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.detail-label {
+    color: var(--accent) !important;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.constellation-detail h3 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.constellation-detail > p:not(.detail-label) {
+    max-width: 700px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* CONNECTED IDEAS */
+
+.detail-connections {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-connections span {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.detail-connections p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* INTERACTION HINT */
+
+.constellation-hint {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================
+   10. ACADEMIC PROFILE
    EDUCATION + EXPERIENCE
 ========================================= */
 
@@ -472,7 +799,7 @@ section p {
 
 
 /* =========================================
-   10. TIMELINE
+   11. TIMELINE
 ========================================= */
 
 .timeline {
@@ -564,7 +891,7 @@ section p {
 
 
 /* =========================================
-   11. PUBLICATIONS
+   12. PUBLICATIONS
 ========================================= */
 
 .publication-list {
@@ -629,7 +956,7 @@ section p {
 
 
 /* =========================================
-   12. HONORS AND AWARDS
+   13. HONORS AND AWARDS
 ========================================= */
 
 .honors-list {
@@ -673,7 +1000,7 @@ section p {
 
 
 /* =========================================
-   13. CONTACT
+   14. CONTACT
 ========================================= */
 
 .contact-section {
@@ -710,7 +1037,7 @@ section p {
 
 
 /* =========================================
-   14. FOOTER
+   15. FOOTER
 ========================================= */
 
 .site-footer {
@@ -725,7 +1052,7 @@ section p {
 
 
 /* =========================================
-   15. ROBOT ASSISTANT
+   16. ROBOT ASSISTANT
 ========================================= */
 
 .robot-widget {
@@ -1017,7 +1344,7 @@ html[data-theme="dark"] .robot-message {
 
 
 /* =========================================
-   16. ROBOT SURPRISE OVERLAY
+   17. ROBOT SURPRISE OVERLAY
 ========================================= */
 
 .surprise-overlay {
@@ -1150,7 +1477,7 @@ body.surprise-open {
 
 
 /* =========================================
-   17. TABLET RESPONSIVENESS
+   18. TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 900px) {
@@ -1191,11 +1518,27 @@ body.surprise-open {
     #academic-profile #experience {
         padding-left: 28px;
     }
+
+    .constellation-container {
+        height: 430px;
+    }
+
+    .research-node {
+        min-width: 102px;
+        min-height: 102px;
+    }
+
+    .central-node {
+        width: 122px;
+        height: 122px;
+        min-width: 122px;
+        min-height: 122px;
+    }
 }
 
 
 /* =========================================
-   18. MOBILE RESPONSIVENESS
+   19. MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 700px) {
@@ -1297,6 +1640,107 @@ body.surprise-open {
         padding: 25px 7%;
     }
 
+
+    /* MOBILE RESEARCH CONSTELLATION */
+
+    .constellation-section {
+        overflow: hidden;
+    }
+
+    .constellation-intro {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .constellation-container {
+        height: 390px;
+        margin-bottom: 22px;
+    }
+
+    .research-network {
+        max-width: 100%;
+    }
+
+    .research-node {
+        min-width: 86px;
+        min-height: 86px;
+        width: 86px;
+        height: 86px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .node-core {
+        width: 10px;
+        height: 10px;
+    }
+
+    .node-name {
+        font-size: 10px;
+    }
+
+    .central-node {
+        width: 108px;
+        height: 108px;
+        min-width: 108px;
+        min-height: 108px;
+
+        top: 50%;
+        left: 50%;
+    }
+
+    .central-node:hover {
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .central-node.active {
+        transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    .node-learning {
+        top: 12%;
+        left: 25%;
+    }
+
+    .node-perception {
+        top: 30%;
+        right: 4%;
+    }
+
+    .node-embodiment {
+        right: 8%;
+        bottom: 7%;
+    }
+
+    .node-interaction {
+        left: 8%;
+        bottom: 7%;
+    }
+
+    .node-biology {
+        top: 30%;
+        left: 4%;
+    }
+
+    .constellation-detail {
+        padding: 22px 20px;
+    }
+
+    .constellation-detail h3 {
+        font-size: 20px;
+    }
+
+    .constellation-detail > p:not(.detail-label) {
+        font-size: 12px;
+    }
+
+    .detail-connections p {
+        font-size: 11px;
+    }
+
+
+    /* ROBOT */
+
     .robot-widget {
         right: 12px;
         bottom: 12px;
@@ -1324,7 +1768,7 @@ body.surprise-open {
 
 
 /* =========================================
-   19. SMALL MOBILE
+   20. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 400px) {
@@ -1363,11 +1807,53 @@ body.surprise-open {
     .robot-widget:hover {
         transform: scale(0.75) translateY(-5px);
     }
+
+    .constellation-container {
+        height: 350px;
+    }
+
+    .research-node {
+        width: 76px;
+        height: 76px;
+        min-width: 76px;
+        min-height: 76px;
+    }
+
+    .central-node {
+        width: 96px;
+        height: 96px;
+        min-width: 96px;
+        min-height: 96px;
+    }
+
+    .node-name {
+        font-size: 9px;
+    }
+
+    .node-learning {
+        left: 24%;
+    }
+
+    .node-perception {
+        right: 2%;
+    }
+
+    .node-biology {
+        left: 2%;
+    }
+
+    .node-embodiment {
+        right: 5%;
+    }
+
+    .node-interaction {
+        left: 5%;
+    }
 }
 
 
 /* =========================================
-   20. ACCESSIBILITY
+   21. ACCESSIBILITY
 ========================================= */
 
 :focus-visible {
@@ -1389,3 +1875,4 @@ body.surprise-open {
         animation: none;
     }
 }
+
