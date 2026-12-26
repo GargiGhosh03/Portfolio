@@ -1924,7 +1924,7 @@ body.surprise-open {
 }
 .recommendation-widget {
     position: absolute;
-    top: 100px;
+    top: 15px;
     right: 7%;
     z-index: 5;
 
