@@ -822,23 +822,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const recommendations = [
         {
-            text: "Sample recommendation highlight 1 will appear here.",
-            author: "Han Chou Lin",
+            text: "Demonstrated dedication to research and technical curiosity",
+            author: "Prof. Han Chou Lin",
             role: "Taiwan -NIU, Research Supervisor"
         },
         {
-            text: "Sample recommendation highlight 2 will appear here.",
-            author: "Professor's Name",
+            text: "Gargi has always shown an admirable willingness to take initiative in shaping her academic journey",
+            author: "Dr. Suneet Kumar Gupta",
             role: "AIT CSE, Director, CU"
         },
         {
-            text: "Sample recommendation highlight 3 will appear here.",
-            author: "Professor's Name",
+            text: "Consistently balanced academic responsibilities with an exceptional determination to pursue international research opportunities",
+            author: "Dr. Hariharan",
             role: "AIT CSE, Professor, CU"
         },
         {
-            text: "Sample recommendation highlight 4 will appear here.",
-            author: "Professor's Name",
+            text: "Her perseverance, adaptability, and commitment to continuous learning reflect strong potential for future research",
+            author: "Dr.M.R.M Veeramanickam",
             role: "AIT CSE, Mentor, CU"
         }
     ];
