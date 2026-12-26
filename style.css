@@ -1983,3 +1983,18 @@ body.surprise-open {
 .hero {
     position: relative;
 }
+
+.recommendation-widget {
+    opacity: 1;
+    transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.recommendation-widget.is-changing {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recommendation-widget {
+        transition: none;
+    }
+}
