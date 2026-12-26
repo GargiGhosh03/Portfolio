@@ -1958,8 +1958,15 @@ body.surprise-open {
 }
 
 .recommendation-footer {
-    margin-top: 10px;
-    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+    font-size: 7px;
+    letter-spacing: 0.4px;
+    color: var(--muted);
 }
 
 @media (max-width: 768px) {
