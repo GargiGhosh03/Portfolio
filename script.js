@@ -807,3 +807,80 @@ document.addEventListener("keydown", event => {
 
 })();
 
+// =====================================
+// RECOMMENDATION WIDGET ROTATION
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const widget = document.getElementById("recommendation-widget");
+    const text = document.getElementById("recommendation-text");
+    const author = document.getElementById("recommendation-author");
+    const role = document.getElementById("recommendation-role");
+
+    if (!widget || !text || !author || !role) return;
+
+    const recommendations = [
+        {
+            text: "Sample recommendation highlight 1 will appear here.",
+            author: "Han Chou Lin",
+            role: "Taiwan -NIU, Research Supervisor"
+        },
+        {
+            text: "Sample recommendation highlight 2 will appear here.",
+            author: "Professor's Name",
+            role: "AIT CSE, Director, CU"
+        },
+        {
+            text: "Sample recommendation highlight 3 will appear here.",
+            author: "Professor's Name",
+            role: "AIT CSE, Professor, CU"
+        },
+        {
+            text: "Sample recommendation highlight 4 will appear here.",
+            author: "Professor's Name",
+            role: "AIT CSE, Mentor, CU"
+        }
+    ];
+
+    let currentIndex = 0;
+    let rotationTimer;
+
+    function showNextRecommendation() {
+
+        widget.classList.add("is-changing");
+
+        setTimeout(() => {
+
+            currentIndex = (currentIndex + 1) % recommendations.length;
+
+            const item = recommendations[currentIndex];
+
+            text.textContent = item.text;
+            author.textContent = item.author;
+            role.textContent = item.role;
+
+            widget.classList.remove("is-changing");
+
+        }, 250);
+    }
+
+    function startRotation() {
+        clearInterval(rotationTimer);
+        rotationTimer = setInterval(showNextRecommendation, 4000);
+    }
+
+    function stopRotation() {
+        clearInterval(rotationTimer);
+    }
+
+    widget.addEventListener("mouseenter", stopRotation);
+    widget.addEventListener("mouseleave", startRotation);
+
+    widget.addEventListener("focusin", stopRotation);
+    widget.addEventListener("focusout", startRotation);
+
+    startRotation();
+
+});
+
